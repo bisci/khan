@@ -8,7 +8,12 @@ type SocialRow = {
   account_label: string;
 };
 
-export default async function Home() {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ need?: string }>;
+}) {
+  const need = (await searchParams).need;
   const ytKeys = Boolean(process.env.YOUTUBE_CLIENT_ID?.trim() && process.env.YOUTUBE_CLIENT_SECRET?.trim());
   const fbKeys = Boolean(process.env.FACEBOOK_APP_ID?.trim() && process.env.FACEBOOK_APP_SECRET?.trim());
   const ttKeys = Boolean(process.env.TIKTOK_CLIENT_KEY?.trim() && process.env.TIKTOK_CLIENT_SECRET?.trim());
@@ -35,6 +40,29 @@ export default async function Home() {
         keys into chat.
       </p>
 
+      {need === "youtube" || !ytKeys ? (
+        <div className="card warn">
+          <p className="status">YouTube Connect pehle keys maangta hai</p>
+          <p>
+            Ye button Google login nahi hai. Pehle Google Cloud se Client ID aur Secret{" "}
+            <a href="https://cursor.com/dashboard/apps/security/secrets" style={{ color: "var(--gold)" }}>
+              App Secrets
+            </a>{" "}
+            mein daalo — chat mein nahi. Redirect URI:{" "}
+            <code>https://simply-how.apps.grok.bot/api/youtube/callback</code>
+          </p>
+          <p>
+            Steps:{" "}
+            <a href="https://console.cloud.google.com/" style={{ color: "var(--gold)" }}>
+              Google Cloud Console
+            </a>{" "}
+            → project → enable YouTube Data API v3 → Credentials → OAuth client (Web) → yeh
+            redirect URI add karo → Client ID + Secret ko App Secrets form mein save karo → phir
+            yahan wapas Connect YouTube.
+          </p>
+        </div>
+      ) : null}
+
       <div className="card">
         <p className="status">
           YouTube:{" "}
@@ -45,7 +73,7 @@ export default async function Home() {
           <span className={ytKeys ? "ok" : "wait"}>{ytKeys ? "app keys bound" : "add keys in App Secrets"}</span>
         </p>
         <form action="/api/youtube/connect" method="post">
-          <button type="submit" className="button">
+          <button type="submit" className="button" disabled={!ytKeys}>
             Connect YouTube
           </button>
         </form>
@@ -61,7 +89,7 @@ export default async function Home() {
           <span className={fbKeys ? "ok" : "wait"}>{fbKeys ? "app keys bound" : "add keys in App Secrets"}</span>
         </p>
         <form action="/api/facebook/connect" method="post">
-          <button type="submit" className="button">
+          <button type="submit" className="button" disabled={!fbKeys}>
             Connect Facebook Page
           </button>
         </form>
@@ -78,7 +106,7 @@ export default async function Home() {
         </p>
         <p>Needs a professional Instagram account linked to a Facebook Page.</p>
         <form action="/api/instagram/connect" method="post">
-          <button type="submit" className="button">
+          <button type="submit" className="button" disabled={!fbKeys}>
             Connect Instagram
           </button>
         </form>
@@ -94,7 +122,7 @@ export default async function Home() {
           <span className={ttKeys ? "ok" : "wait"}>{ttKeys ? "app keys bound" : "add keys in App Secrets"}</span>
         </p>
         <form action="/api/tiktok/connect" method="post">
-          <button type="submit" className="button">
+          <button type="submit" className="button" disabled={!ttKeys}>
             Connect TikTok
           </button>
         </form>
@@ -110,7 +138,7 @@ export default async function Home() {
           <span className={pinKeys ? "ok" : "wait"}>{pinKeys ? "app keys bound" : "add keys in App Secrets"}</span>
         </p>
         <form action="/api/pinterest/connect" method="post">
-          <button type="submit" className="button">
+          <button type="submit" className="button" disabled={!pinKeys}>
             Connect Pinterest
           </button>
         </form>

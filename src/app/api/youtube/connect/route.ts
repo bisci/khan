@@ -1,28 +1,13 @@
 import { randomBytes } from "node:crypto";
 import { sql } from "../../../../lib/db";
 import { allowSameOriginWrite, requireViewer } from "../../../../lib/guard";
+import { originFrom } from "../../../../lib/origin";
 
 const SCOPES = [
   "https://www.googleapis.com/auth/youtube.upload",
   "https://www.googleapis.com/auth/youtube",
   "https://www.googleapis.com/auth/youtube.force-ssl",
 ].join(" ");
-
-function originFrom(request: Request): string {
-  const origin = request.headers.get("origin");
-  if (origin && /^https?:\/\//i.test(origin) && origin !== "null") {
-    return origin.replace(/\/$/, "");
-  }
-  const referer = request.headers.get("referer");
-  if (referer) {
-    try {
-      return new URL(referer).origin;
-    } catch {
-      /* ignore */
-    }
-  }
-  return "";
-}
 
 export async function POST(request: Request) {
   const identity = await requireViewer(request);
@@ -31,14 +16,12 @@ export async function POST(request: Request) {
     return new Response("Forbidden", { status: 403, headers: { "content-type": "text/plain; charset=utf-8" } });
   }
 
+  const origin = originFrom(request);
   const clientId = process.env.YOUTUBE_CLIENT_ID?.trim() ?? "";
   if (!clientId) {
-    return new Response(
-      "YouTube is not connected on this studio yet. You can still preview the channel plan on this page.",
-      { status: 503, headers: { "content-type": "text/plain; charset=utf-8" } },
-    );
+    const home = origin || "https://simply-how.apps.grok.bot";
+    return Response.redirect(new URL("/?need=youtube", home), 303);
   }
-  const origin = originFrom(request);
   if (!origin) {
     return new Response("Missing origin", { status: 400, headers: { "content-type": "text/plain; charset=utf-8" } });
   }

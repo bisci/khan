@@ -17,6 +17,8 @@ a.button, button {
   display: inline-block; background: var(--gold); color: #14120c; text-decoration: none;
   font-family: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer;
 }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.warn { border-color: var(--gold); }
 .status { font-weight: 700; color: var(--ink); }
 .ok { color: #9dcc8a; }
 .wait { color: var(--gold); }
