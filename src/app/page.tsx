@@ -2,14 +2,25 @@ import { sql } from "../lib/db";
 
 export const dynamic = "force-dynamic";
 
+type SocialRow = {
+  platform: string;
+  connected: boolean;
+  account_label: string;
+};
+
 export default async function Home() {
-  const clientIdSet = Boolean(process.env.YOUTUBE_CLIENT_ID?.trim());
-  const clientSecretSet = Boolean(process.env.YOUTUBE_CLIENT_SECRET?.trim());
-  const rows = await sql<{ refresh_token_present: boolean; channel_title: string }>(
+  const ytKeys = Boolean(process.env.YOUTUBE_CLIENT_ID?.trim() && process.env.YOUTUBE_CLIENT_SECRET?.trim());
+  const fbKeys = Boolean(process.env.FACEBOOK_APP_ID?.trim() && process.env.FACEBOOK_APP_SECRET?.trim());
+  const ttKeys = Boolean(process.env.TIKTOK_CLIENT_KEY?.trim() && process.env.TIKTOK_CLIENT_SECRET?.trim());
+  const yt = await sql<{ refresh_token_present: boolean; channel_title: string }>(
     "select refresh_token_present, channel_title from youtube_oauth where id = 1",
   );
-  const connected = Boolean(rows[0]?.refresh_token_present);
-  const channel = rows[0]?.channel_title || "";
+  const social = await sql<SocialRow>("select platform, connected, account_label from social_oauth");
+  const byPlatform = Object.fromEntries(social.map((row) => [row.platform, row]));
+  const ytOn = Boolean(yt[0]?.refresh_token_present);
+  const fb = byPlatform.facebook;
+  const ig = byPlatform.instagram;
+  const tk = byPlatform.tiktok;
 
   return (
     <main>
@@ -17,26 +28,18 @@ export default async function Home() {
       <h1>Channel studio</h1>
       <p>
         English how-it-works Shorts for <code>@AiAutomation-r2v</code>, two per day, twelve hours
-        apart. No host on camera. When you connect, use the Google account that owns this channel.
+        apart. Same video goes to YouTube, a Facebook Page, Instagram, and TikTok when each is
+        connected. Sign in with the account that owns that destination. Never paste keys into chat.
       </p>
 
       <div className="card">
         <p className="status">
-          Google client:{" "}
-          <span className={clientIdSet && clientSecretSet ? "ok" : "wait"}>
-            {clientIdSet && clientSecretSet ? "keys bound" : "add keys in App Secrets"}
-          </span>
-        </p>
-        <p className="status">
           YouTube:{" "}
-          <span className={connected ? "ok" : "wait"}>
-            {connected ? `connected${channel ? ` (${channel})` : ""}` : "not connected yet"}
+          <span className={ytOn ? "ok" : "wait"}>
+            {ytOn ? `connected${yt[0]?.channel_title ? ` (${yt[0].channel_title})` : ""}` : "not connected"}
           </span>
-        </p>
-        <p>
-          Create an OAuth client in Google Cloud (YouTube Data API v3). Bind{" "}
-          <code>YOUTUBE_CLIENT_ID</code> and <code>YOUTUBE_CLIENT_SECRET</code>. Then connect. Never
-          paste keys into chat.
+          {" · "}
+          <span className={ytKeys ? "ok" : "wait"}>{ytKeys ? "app keys bound" : "add keys in App Secrets"}</span>
         </p>
         <form action="/api/youtube/connect" method="post">
           <button type="submit" className="button">
@@ -46,10 +49,59 @@ export default async function Home() {
       </div>
 
       <div className="card">
+        <p className="status">
+          Facebook Page:{" "}
+          <span className={fb?.connected ? "ok" : "wait"}>
+            {fb?.connected ? `connected${fb.account_label ? ` (${fb.account_label})` : ""}` : "not connected"}
+          </span>
+          {" · "}
+          <span className={fbKeys ? "ok" : "wait"}>{fbKeys ? "app keys bound" : "add keys in App Secrets"}</span>
+        </p>
+        <form action="/api/facebook/connect" method="post">
+          <button type="submit" className="button">
+            Connect Facebook Page
+          </button>
+        </form>
+      </div>
+
+      <div className="card">
+        <p className="status">
+          Instagram:{" "}
+          <span className={ig?.connected ? "ok" : "wait"}>
+            {ig?.connected ? `connected${ig.account_label ? ` (${ig.account_label})` : ""}` : "not connected"}
+          </span>
+          {" · "}
+          <span className={fbKeys ? "ok" : "wait"}>{fbKeys ? "uses Facebook app keys" : "add Facebook keys in App Secrets"}</span>
+        </p>
+        <p>Needs a professional Instagram account linked to a Facebook Page.</p>
+        <form action="/api/instagram/connect" method="post">
+          <button type="submit" className="button">
+            Connect Instagram
+          </button>
+        </form>
+      </div>
+
+      <div className="card">
+        <p className="status">
+          TikTok:{" "}
+          <span className={tk?.connected ? "ok" : "wait"}>
+            {tk?.connected ? `connected${tk.account_label ? ` (${tk.account_label})` : ""}` : "not connected"}
+          </span>
+          {" · "}
+          <span className={ttKeys ? "ok" : "wait"}>{ttKeys ? "app keys bound" : "add keys in App Secrets"}</span>
+        </p>
+        <form action="/api/tiktok/connect" method="post">
+          <button type="submit" className="button">
+            Connect TikTok
+          </button>
+        </form>
+      </div>
+
+      <div className="card">
         <p className="status">Cadence</p>
         <ul>
           <li>Today: How a ballpoint pen works now, How a zipper works twelve hours later.</li>
-          <li>Every day after: two Shorts, 8:00 and 20:00 America/New York.</li>
+          <li>Every day after: two Shorts, 8:00 and 20:00 America/New York, on every connected app.</li>
           <li>Topics rotate: pens, zippers, planes, bikes, popcorn — not a car channel.</li>
         </ul>
       </div>
