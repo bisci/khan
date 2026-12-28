@@ -17,8 +17,8 @@ Outputs land in `output/` (gitignored).
 
 1. Google Cloud → enable **YouTube Data API v3** → OAuth client.
 2. Bind `YOUTUBE_CLIENT_ID` and `YOUTUBE_CLIENT_SECRET` in [App Secrets](https://cursor.com/dashboard/apps/security/secrets). Never paste them in chat.
-3. Open the studio app → Connect YouTube, Facebook Page, Instagram, and TikTok.
-4. Bind studio app keys (never paste them in chat): `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET`, `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`.
+3. Open the studio app → Connect YouTube, Facebook Page, Instagram, TikTok, and Pinterest.
+4. Bind studio app keys (never paste them in chat): `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET`, `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `PINTEREST_APP_ID`, `PINTEREST_APP_SECRET`.
 5. For GitHub Actions, add the matching tokens as repository secrets after you connect.
 
 Cadence: 08:00 and 20:00 America/New_York.

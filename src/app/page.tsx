@@ -12,6 +12,7 @@ export default async function Home() {
   const ytKeys = Boolean(process.env.YOUTUBE_CLIENT_ID?.trim() && process.env.YOUTUBE_CLIENT_SECRET?.trim());
   const fbKeys = Boolean(process.env.FACEBOOK_APP_ID?.trim() && process.env.FACEBOOK_APP_SECRET?.trim());
   const ttKeys = Boolean(process.env.TIKTOK_CLIENT_KEY?.trim() && process.env.TIKTOK_CLIENT_SECRET?.trim());
+  const pinKeys = Boolean(process.env.PINTEREST_APP_ID?.trim() && process.env.PINTEREST_APP_SECRET?.trim());
   const yt = await sql<{ refresh_token_present: boolean; channel_title: string }>(
     "select refresh_token_present, channel_title from youtube_oauth where id = 1",
   );
@@ -21,6 +22,7 @@ export default async function Home() {
   const fb = byPlatform.facebook;
   const ig = byPlatform.instagram;
   const tk = byPlatform.tiktok;
+  const pin = byPlatform.pinterest;
 
   return (
     <main>
@@ -28,8 +30,9 @@ export default async function Home() {
       <h1>Channel studio</h1>
       <p>
         English how-it-works Shorts for <code>@AiAutomation-r2v</code>, two per day, twelve hours
-        apart. Same video goes to YouTube, a Facebook Page, Instagram, and TikTok when each is
-        connected. Sign in with the account that owns that destination. Never paste keys into chat.
+        apart. The same video goes to YouTube, a Facebook Page, Instagram, TikTok, and Pinterest
+        when each is connected. Sign in with the account that owns that destination. Never paste
+        keys into chat.
       </p>
 
       <div className="card">
@@ -98,10 +101,26 @@ export default async function Home() {
       </div>
 
       <div className="card">
+        <p className="status">
+          Pinterest:{" "}
+          <span className={pin?.connected ? "ok" : "wait"}>
+            {pin?.connected ? `connected${pin.account_label ? ` (${pin.account_label})` : ""}` : "not connected"}
+          </span>
+          {" · "}
+          <span className={pinKeys ? "ok" : "wait"}>{pinKeys ? "app keys bound" : "add keys in App Secrets"}</span>
+        </p>
+        <form action="/api/pinterest/connect" method="post">
+          <button type="submit" className="button">
+            Connect Pinterest
+          </button>
+        </form>
+      </div>
+
+      <div className="card">
         <p className="status">Cadence</p>
         <ul>
           <li>Today: How a ballpoint pen works now, How a zipper works twelve hours later.</li>
-          <li>Every day after: two Shorts, 8:00 and 20:00 America/New York, on every connected app.</li>
+          <li>Every day after: two Shorts, 8:00 and 20:00 America/New York, on every connected app (YouTube, Facebook Page, Instagram, TikTok, Pinterest).</li>
           <li>Topics rotate: pens, zippers, planes, bikes, popcorn — not a car channel.</li>
         </ul>
       </div>

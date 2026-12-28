@@ -4,6 +4,7 @@ from typing import Any
 
 from pipeline.facebook_api import FacebookNotConfigured, upload_page_video
 from pipeline.instagram_api import InstagramNotConfigured, upload_reel
+from pipeline.pinterest_api import PinterestNotConfigured, upload_pin
 from pipeline.tiktok_api import TikTokNotConfigured, upload_video as tiktok_upload
 from pipeline.youtube_api import YouTubeNotConfigured, add_to_playlist, bootstrap_channel, client, upload_short
 
@@ -43,4 +44,11 @@ def publish_all(meta: dict[str, Any], *, publish_at=None) -> dict[str, Any]:
         results["skipped"].append({"platform": "tiktok", "reason": str(exc)})
     except Exception:
         results["failed"].append({"platform": "tiktok", "reason": "upload_failed"})
+
+    try:
+        results["ok"].append(upload_pin(meta))
+    except PinterestNotConfigured as exc:
+        results["skipped"].append({"platform": "pinterest", "reason": str(exc)})
+    except Exception:
+        results["failed"].append({"platform": "pinterest", "reason": "upload_failed"})
     return results
