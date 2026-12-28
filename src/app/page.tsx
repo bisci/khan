@@ -1,3 +1,4 @@
+import { AutoFirstRun } from "./auto-first-run";
 import { sql } from "../lib/db";
 
 export const dynamic = "force-dynamic";
@@ -76,23 +77,9 @@ export default async function Home({
             Connect YouTube
           </button>
         </form>
-        {ytOn ? (
-          <>
-            <form action="/api/youtube/optimize" method="post" style={{ marginTop: 12 }}>
-              <button type="submit" className="button">
-                Optimize channel
-              </button>
-            </form>
-            <form action="/api/youtube/publish-first" method="post" style={{ marginTop: 12 }}>
-              <button type="submit" className="button">
-                Upload first Shorts
-              </button>
-            </form>
-            <p>
-              First button writes About, English, and playlists. Second uploads How a Ballpoint Pen
-              Works now and schedules How a Zipper Works in 12 hours. Click once.
-            </p>
-          </>
+        <AutoFirstRun run={Boolean(ytOn && posted.length === 0 && uploaded !== "fail")} />
+        {ytOn && posted.length === 0 && uploaded !== "1" ? (
+          <p>Studio page kholo ya refresh — pehli Shorts aur channel optimize khud start honge.</p>
         ) : null}
         {optimized === "1" ? (
           <p className="ok">
