@@ -11,12 +11,13 @@ type SocialRow = {
 export default async function Home({
   searchParams,
 }: {
-  searchParams: Promise<{ need?: string; optimized?: string; channel?: string }>;
+  searchParams: Promise<{ need?: string; optimized?: string; channel?: string; uploaded?: string }>;
 }) {
   const q = await searchParams;
   const need = q.need;
   const optimized = q.optimized;
   const optimizedChannel = q.channel;
+  const uploaded = q.uploaded;
   const ytKeys = Boolean(process.env.YOUTUBE_CLIENT_ID?.trim() && process.env.YOUTUBE_CLIENT_SECRET?.trim());
   const fbKeys = Boolean(process.env.FACEBOOK_APP_ID?.trim() && process.env.FACEBOOK_APP_SECRET?.trim());
   const ttKeys = Boolean(process.env.TIKTOK_CLIENT_KEY?.trim() && process.env.TIKTOK_CLIENT_SECRET?.trim());
@@ -24,6 +25,9 @@ export default async function Home({
   const yt = await sql<{ refresh_token_present: boolean; channel_title: string }>(
     "select refresh_token_present, channel_title from youtube_oauth where id = 1",
   );
+  const posted = await sql<{ topic_id: string; video_id: string; title: string }>(
+    "select topic_id, video_id, title from youtube_uploads order by uploaded_at asc",
+  ).catch(() => [] as { topic_id: string; video_id: string; title: string }[]);
   const social = await sql<SocialRow>("select platform, connected, account_label from social_oauth");
   const byPlatform = Object.fromEntries(social.map((row) => [row.platform, row]));
   const ytOn = Boolean(yt[0]?.refresh_token_present);
@@ -73,11 +77,22 @@ export default async function Home({
           </button>
         </form>
         {ytOn ? (
-          <form action="/api/youtube/optimize" method="post" style={{ marginTop: 12 }}>
-            <button type="submit" className="button">
-              Optimize channel
-            </button>
-          </form>
+          <>
+            <form action="/api/youtube/optimize" method="post" style={{ marginTop: 12 }}>
+              <button type="submit" className="button">
+                Optimize channel
+              </button>
+            </form>
+            <form action="/api/youtube/publish-first" method="post" style={{ marginTop: 12 }}>
+              <button type="submit" className="button">
+                Upload first Shorts
+              </button>
+            </form>
+            <p>
+              First button writes About, English, and playlists. Second uploads How a Ballpoint Pen
+              Works now and schedules How a Zipper Works in 12 hours. Click once.
+            </p>
+          </>
         ) : null}
         {optimized === "1" ? (
           <p className="ok">
@@ -89,6 +104,23 @@ export default async function Home({
         ) : null}
         {optimized === "fail" ? (
           <p className="wait">Optimize failed. Connect YouTube again, then retry.</p>
+        ) : null}
+        {uploaded === "1" ? (
+          <p className="ok">First Shorts are on YouTube (pen public now, zipper in 12 hours).</p>
+        ) : null}
+        {uploaded === "fail" ? (
+          <p className="wait">Upload failed. Stay on this page, wait a minute, click Upload first Shorts once.</p>
+        ) : null}
+        {posted.length > 0 ? (
+          <ul>
+            {posted.map((row) => (
+              <li key={row.topic_id}>
+                <a href={`https://youtube.com/shorts/${row.video_id}`} style={{ color: "var(--gold)" }}>
+                  {row.title}
+                </a>
+              </li>
+            ))}
+          </ul>
         ) : null}
       </div>
 

@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { sql } from "./db";
 
 const PLAYLISTS = [
@@ -142,4 +144,184 @@ export async function optimizeConnectedChannel(): Promise<{ title: string; playl
     );
   }
   return { title, playlists: PLAYLISTS.length + created };
+}
+
+const VIDEO_DISCLOSURE =
+  "Ai Automation (@AiAutomation-r2v) — original, calm English explainers of how everyday things work. " +
+  "General audience. Altered or synthetic media: AI-assisted pictures and narration. " +
+  "No copied clips and no copyrighted music.\n\n#Shorts #HowItWorks #Science #Explained #AiAutomation";
+
+type FirstShort = {
+  topicId: string;
+  file: string;
+  thumb: string;
+  title: string;
+  script: string;
+  tags: string[];
+  playlist: string;
+  delayHours: number;
+};
+
+const FIRST_SHORTS: FirstShort[] = [
+  {
+    topicId: "ballpoint-pen",
+    file: "ballpoint-pen.mp4",
+    thumb: "ballpoint-pen.jpg",
+    title: "How a Ballpoint Pen Works",
+    script:
+      "A ballpoint pen looks simple. Inside are a cap, a barrel, an ink tube, a spring, and a tiny tungsten carbide ball. That ball sits in a socket at the tip. Ink from the tube coats the ball. When you write, the ball rolls, and a thin film of ink lands on the paper. That is the whole machine.",
+    tags: ["pen", "how it works", "science", "explained", "shorts"],
+    playlist: "Pocket & Desk",
+    delayHours: 0,
+  },
+  {
+    topicId: "zipper",
+    file: "zipper.mp4",
+    thumb: "zipper.jpg",
+    title: "How a Zipper Works",
+    script:
+      "A zipper looks simple. The slider is the engine. Each tooth has a hook and a hollow. Inside the slider is a Y-shaped channel. As you pull, that channel lifts two rows of teeth and meshes them, hook into hollow. At the bottom, a box holds the start. Pull up to close. Pull down to open. Tiny parts. One job.",
+    tags: ["zipper", "how it works", "science", "explained", "shorts"],
+    playlist: "Pocket & Desk",
+    delayHours: 12,
+  },
+];
+
+function shortsDir(): string {
+  return path.join(process.cwd(), "public", "first-shorts");
+}
+
+async function uploadResumableVideo(
+  token: string,
+  bytes: Buffer,
+  snippet: Record<string, unknown>,
+  status: Record<string, unknown>,
+): Promise<string> {
+  const init = await fetch(
+    "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+    {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${token}`,
+        "content-type": "application/json; charset=UTF-8",
+        "x-upload-content-length": String(bytes.length),
+        "x-upload-content-type": "video/mp4",
+      },
+      body: JSON.stringify({ snippet, status }),
+    },
+  );
+  const location = init.headers.get("location");
+  if (!init.ok || !location) {
+    throw new Error("YouTube would not start the video upload.");
+  }
+  const put = await fetch(location, {
+    method: "PUT",
+    headers: {
+      authorization: `Bearer ${token}`,
+      "content-type": "video/mp4",
+      "content-length": String(bytes.length),
+    },
+    body: new Uint8Array(bytes),
+  });
+  if (!put.ok) {
+    throw new Error("YouTube video upload failed.");
+  }
+  const body = (await put.json()) as { id?: string };
+  if (!body.id) {
+    throw new Error("YouTube did not return a video id.");
+  }
+  return body.id;
+}
+
+async function setThumbnail(token: string, videoId: string, jpeg: Buffer): Promise<void> {
+  const res = await fetch(
+    `https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(videoId)}&uploadType=media`,
+    {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${token}`,
+        "content-type": "image/jpeg",
+        "content-length": String(jpeg.length),
+      },
+      body: new Uint8Array(jpeg),
+    },
+  );
+  if (!res.ok) {
+    return;
+  }
+}
+
+async function addToNamedPlaylist(token: string, playlistTitle: string, videoId: string): Promise<void> {
+  const existing = (await ytGet("playlists?part=id,snippet&mine=true&maxResults=50", token)) as {
+    items?: { id?: string; snippet?: { title?: string } }[];
+  };
+  const playlistId = (existing.items ?? []).find((item) => item.snippet?.title === playlistTitle)?.id;
+  if (!playlistId) return;
+  await ytPost("playlistItems?part=snippet", token, {
+    snippet: {
+      playlistId,
+      resourceId: { kind: "youtube#video", videoId },
+    },
+  });
+}
+
+export async function publishFirstShorts(): Promise<{ videos: { title: string; videoId: string }[] }> {
+  await optimizeConnectedChannel();
+  const token = await youtubeAccessToken();
+  const videos: { title: string; videoId: string }[] = [];
+  for (const short of FIRST_SHORTS) {
+    const already = await sql<{ video_id: string }>(
+      "select video_id from youtube_uploads where topic_id = $1",
+      [short.topicId],
+    );
+    if (already[0]?.video_id) {
+      videos.push({ title: short.title, videoId: already[0].video_id });
+      continue;
+    }
+    const file = await readFile(path.join(shortsDir(), short.file));
+    const status: Record<string, unknown> = {
+      selfDeclaredMadeForKids: false,
+      containsSyntheticMedia: true,
+      embeddable: true,
+      license: "youtube",
+      publicStatsViewable: true,
+    };
+    if (short.delayHours > 0) {
+      const when = new Date(Date.now() + short.delayHours * 60 * 60 * 1000);
+      status.privacyStatus = "private";
+      status.publishAt = when.toISOString().replace(/\.\d{3}Z$/, "Z");
+    } else {
+      status.privacyStatus = "public";
+    }
+    const videoId = await uploadResumableVideo(
+      token,
+      file,
+      {
+        title: short.title.slice(0, 100),
+        description: `${short.script}\n\n${VIDEO_DISCLOSURE}`.slice(0, 4900),
+        tags: short.tags,
+        categoryId: "27",
+        defaultLanguage: "en",
+        defaultAudioLanguage: "en",
+      },
+      status,
+    );
+    try {
+      const thumb = await readFile(path.join(shortsDir(), short.thumb));
+      await setThumbnail(token, videoId, thumb);
+    } catch {
+      /* thumbnail is optional */
+    }
+    try {
+      await addToNamedPlaylist(token, short.playlist, videoId);
+    } catch {
+      /* playlist attach is optional after a successful upload */
+    }
+    await sql(
+      "insert into youtube_uploads (topic_id, video_id, title) values ($1, $2, $3) on conflict (topic_id) do update set video_id = excluded.video_id, title = excluded.title, uploaded_at = now()",
+      [short.topicId, videoId, short.title],
+    );
+    videos.push({ title: short.title, videoId });
+  }
+  return { videos };
 }
