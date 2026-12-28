@@ -1,0 +1,18 @@
+{
+  "history": [
+    {
+      "id": "ballpoint-pen",
+      "category": "pocket",
+      "title": "How a Ballpoint Pen Works",
+      "at": "2026-12-28T21:02:01.347787+00:00",
+      "file": "output/ballpoint-pen-morning.mp4"
+    },
+    {
+      "id": "zipper",
+      "category": "pocket",
+      "title": "How a Zipper Works",
+      "at": "2026-12-28T21:04:11.916767+00:00",
+      "file": "output/zipper-evening.mp4"
+    }
+  ]
+}

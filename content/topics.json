@@ -1,0 +1,557 @@
+{
+  "brand": "Simply How",
+  "voice": "en-US-AndrewNeural",
+  "used_ids": [],
+  "playlists": [
+    "Pocket & Desk",
+    "Home Secrets",
+    "Sky & Water",
+    "Nature Tricks",
+    "Quiet Tech",
+    "Move Along"
+  ],
+  "topics": [
+    {
+      "id": "ballpoint-pen",
+      "title": "How a Ballpoint Pen Works",
+      "category": "pocket",
+      "format": "cutaway",
+      "playlist": "Pocket & Desk",
+      "tags": ["pen", "how it works", "science", "explained", "shorts"],
+      "captions": [
+        "A simple pen",
+        "Cap, barrel, ink, spring, ball",
+        "A tiny tungsten ball",
+        "Ink coats the ball",
+        "The ball rolls. Ink meets paper."
+      ],
+      "script": "A ballpoint pen looks simple. Inside are a cap, a barrel, an ink tube, a spring, and a tiny tungsten carbide ball. That ball sits in a socket at the tip. Ink from the tube coats the ball. When you write, the ball rolls, and a thin film of ink lands on the paper. That is the whole machine."
+    },
+    {
+      "id": "zipper",
+      "title": "How a Zipper Works",
+      "category": "pocket",
+      "format": "cutaway",
+      "playlist": "Pocket & Desk",
+      "tags": ["zipper", "how it works", "science", "explained", "shorts"],
+      "captions": [
+        "A zipper looks simple",
+        "The slider is the engine",
+        "Each tooth: a hook and a hollow",
+        "The Y-channel meshes the teeth",
+        "Pull up to close. Pull down to open."
+      ],
+      "script": "A zipper looks simple. The slider is the engine. Each tooth has a hook and a hollow. Inside the slider is a Y-shaped channel. As you pull, that channel lifts two rows of teeth and meshes them, hook into hollow. At the bottom, a box holds the start. Pull up to close. Pull down to open. Tiny parts. One job."
+    },
+    {
+      "id": "mechanical-pencil",
+      "title": "How a Mechanical Pencil Works",
+      "category": "pocket",
+      "format": "cutaway",
+      "playlist": "Pocket & Desk",
+      "tags": ["pencil", "how it works", "shorts"],
+      "captions": ["Click. Lead advances.", "A clutch grips the graphite.", "Release, slide, grip again."],
+      "script": "A mechanical pencil never needs sharpening. Inside, a spring and a tiny clutch grip a stick of graphite. Each click opens the clutch for a moment, the lead slides forward a little, then the clutch closes again. The eraser hides a spare stick. Click. Write. Repeat."
+    },
+    {
+      "id": "stapler",
+      "title": "How a Stapler Works",
+      "category": "pocket",
+      "format": "cutaway",
+      "playlist": "Pocket & Desk",
+      "tags": ["stapler", "how it works", "shorts"],
+      "captions": ["A magazine of wire staples", "The driver pushes one down", "The anvil folds the legs"],
+      "script": "A stapler is a tiny press. A magazine holds a row of wire staples. When you push, a metal driver forces one staple through the paper. Underneath, an anvil plate bends the two legs inward or outward. That fold is the lock. Paper stays together because of one bent wire."
+    },
+    {
+      "id": "velcro",
+      "title": "How Velcro Works",
+      "category": "pocket",
+      "format": "cutaway",
+      "playlist": "Pocket & Desk",
+      "tags": ["velcro", "how it works", "shorts"],
+      "captions": ["Hooks on one side", "Loops on the other", "Tiny hooks catch tiny loops"],
+      "script": "Velcro copies burrs on a dog. One strip is covered with tiny stiff hooks. The other strip is a forest of soft loops. Press them together and thousands of hooks catch loops. Peel them apart and they let go, ready to catch again. No glue. Just shape."
+    },
+    {
+      "id": "safety-pin",
+      "title": "How a Safety Pin Works",
+      "category": "pocket",
+      "format": "cutaway",
+      "playlist": "Pocket & Desk",
+      "tags": ["safety pin", "how it works", "shorts"],
+      "captions": ["One wire. A spring coil.", "The point hides in a cap.", "Tension keeps it closed."],
+      "script": "A safety pin is one piece of steel wire. A coil in the middle is a spring. That spring wants the pin open, but the sharp point tucks into a metal cap. The cap guards the point so it cannot stab you. Tension holds the clasp shut until you squeeze it free."
+    },
+    {
+      "id": "scissors",
+      "title": "How Scissors Work",
+      "category": "pocket",
+      "format": "cutaway",
+      "playlist": "Pocket & Desk",
+      "tags": ["scissors", "how it works", "shorts"],
+      "captions": ["Two levers. One pivot.", "The blades slide past.", "Force grows at the edge."],
+      "script": "Scissors are two levers sharing one pivot. Your fingers apply force far from the screw. The blades meet close to that screw, so the force is multiplied. Each blade is a wedge. They do not chop like an axe. They slide past each other and split the fibers in between."
+    },
+    {
+      "id": "tape-dispenser",
+      "title": "How a Tape Dispenser Works",
+      "category": "pocket",
+      "format": "cutaway",
+      "playlist": "Pocket & Desk",
+      "tags": ["tape", "how it works", "shorts"],
+      "captions": ["A roll on a hub", "A row of teeth cuts", "The sticky edge waits"],
+      "script": "A tape dispenser is a hub, a flap, and a row of teeth. The roll spins on the hub. You pull a length. Then you press the tape down onto sharp teeth, which act like a tiny saw. The flap holds the fresh sticky edge so the next piece is ready. Simple machine. Clean tear."
+    },
+    {
+      "id": "glue-stick",
+      "title": "How a Glue Stick Works",
+      "category": "pocket",
+      "format": "cutaway",
+      "playlist": "Pocket & Desk",
+      "tags": ["glue", "how it works", "shorts"],
+      "captions": ["A twist lifts the glue", "A screw inside the tube", "It dries almost clear"],
+      "script": "A glue stick hides a screw. Twist the base and a platform climbs the threads, pushing a cylinder of solid glue upward. The glue is a mix of water, polymer, and soap-like stuff that spreads in a thin film. Air dries the water. The polymer stays behind and holds the paper."
+    },
+    {
+      "id": "crayon",
+      "title": "How a Crayon Works",
+      "category": "pocket",
+      "format": "cutaway",
+      "playlist": "Pocket & Desk",
+      "tags": ["crayon", "how it works", "shorts"],
+      "captions": ["Wax plus pigment", "Friction melts a little", "Color stays on paper"],
+      "script": "A crayon is pigment trapped in wax. When you drag it, friction warms a thin layer. That layer smears onto the paper and cools at once. Harder pressure means more wax left behind, so the color looks darker. No ink. No water. Just melted color that freezes in place."
+    },
+    {
+      "id": "eraser",
+      "title": "How an Eraser Works",
+      "category": "pocket",
+      "format": "cutaway",
+      "playlist": "Pocket & Desk",
+      "tags": ["eraser", "how it works", "shorts"],
+      "captions": ["Graphite sits on paper", "The eraser is sticky", "It lifts the marks away"],
+      "script": "Pencil marks are graphite flakes sitting on paper fibers, not soaked in. A rubber eraser is a little sticky and a little abrasive. As you rub, it grabs those flakes and rolls them into crumbs. The crumbs fall off, taking the graphite with them. The paper stays. The marks leave."
+    },
+    {
+      "id": "binder-clip",
+      "title": "How a Binder Clip Works",
+      "category": "pocket",
+      "format": "cutaway",
+      "playlist": "Pocket & Desk",
+      "tags": ["clip", "how it works", "shorts"],
+      "captions": ["A spring of bent steel", "Arms open the jaws", "Paper is the filling"],
+      "script": "A binder clip is a triangle of spring steel. Two wire handles lever the jaws open. Let go, and the steel wants to go flat again, so it pinches whatever is in the middle. Fold the handles down and they lock out of the way. No screws. Just stored spring force."
+    },
+    {
+      "id": "toilet-flush",
+      "title": "How a Toilet Flush Works",
+      "category": "home",
+      "format": "cutaway",
+      "playlist": "Home Secrets",
+      "tags": ["toilet", "how it works", "shorts"],
+      "captions": ["Lift the flapper", "Water rushes in", "A float refills the tank"],
+      "script": "A toilet flush is gravity in a tank. Push the handle and a chain lifts a rubber flapper. Tank water dumps into the bowl. That rush starts a siphon that pulls waste down the drain. Then the flapper falls shut. A float valve opens until the tank is full again, ready for next time."
+    },
+    {
+      "id": "door-latch",
+      "title": "How a Door Latch Works",
+      "category": "home",
+      "format": "cutaway",
+      "playlist": "Home Secrets",
+      "tags": ["door", "how it works", "shorts"],
+      "captions": ["A slanted bolt", "The strike plate catches it", "A spring pushes it back"],
+      "script": "A door latch is a slanted metal bolt on a spring. As the door closes, the slant hits the strike plate and the bolt slides in. Once past the plate, the spring pops the bolt into the hole. Turning the knob pulls the bolt back so the door can open. Click. That is the lock of everyday life."
+    },
+    {
+      "id": "light-switch",
+      "title": "How a Light Switch Works",
+      "category": "home",
+      "format": "cutaway",
+      "playlist": "Home Secrets",
+      "tags": ["electricity", "how it works", "shorts"],
+      "captions": ["A rocker and a contact", "On completes the path", "Off leaves a gap"],
+      "script": "A light switch is a gate for electricity. Inside, a springy metal rocker connects or separates two contacts. Flip on, and the path is complete, so current can reach the bulb. Flip off, and a gap opens. Electricity cannot jump that gap in a healthy switch. No gap, light. Gap, dark."
+    },
+    {
+      "id": "thermostat",
+      "title": "How a Thermostat Works",
+      "category": "home",
+      "format": "cutaway",
+      "playlist": "Home Secrets",
+      "tags": ["thermostat", "how it works", "shorts"],
+      "captions": ["It measures the room", "Too cold: call for heat", "Too warm: it waits"],
+      "script": "A thermostat is a referee for temperature. A sensor watches the air. You set a number. If the room is colder than that number, the thermostat closes a circuit and the heater starts. When the room catches up, it opens the circuit again. Heat on. Heat off. The house stays near the number you chose."
+    },
+    {
+      "id": "smoke-alarm",
+      "title": "How a Smoke Alarm Works",
+      "category": "home",
+      "format": "cutaway",
+      "playlist": "Home Secrets",
+      "tags": ["smoke alarm", "how it works", "shorts"],
+      "captions": ["A quiet beam of light", "Smoke scatters the beam", "The horn wakes you"],
+      "script": "Many smoke alarms watch a tiny beam of light. The beam usually misses a sensor on purpose. When smoke drifts in, particles scatter the light onto that sensor. The circuit hears the change and drives a loud horn. Some alarms use a small electric current instead. Either way, smoke is the signal. Sound is the warning."
+    },
+    {
+      "id": "faucet",
+      "title": "How a Faucet Works",
+      "category": "home",
+      "format": "cutaway",
+      "playlist": "Home Secrets",
+      "tags": ["faucet", "how it works", "shorts"],
+      "captions": ["A cartridge in the middle", "Twist to open a path", "Hot and cold mix"],
+      "script": "Inside a faucet is a cartridge. Twist or lift the handle and holes inside the cartridge line up with the water pipes. Cold from one side. Hot from the other. Mix them and you choose the temperature. Close the handle and the holes no longer line up, so the water stops. Alignment is the valve."
+    },
+    {
+      "id": "light-bulb",
+      "title": "How a Light Bulb Works",
+      "category": "home",
+      "format": "cutaway",
+      "playlist": "Home Secrets",
+      "tags": ["light bulb", "how it works", "shorts"],
+      "captions": ["Electricity in", "A chip or filament glows", "Light out, a little heat"],
+      "script": "An old bulb pushes electricity through a thin tungsten wire until the wire glows white. A modern LED bulb is different. Electricity drives tiny chips called diodes. Electrons drop in energy and release that energy as light. A driver circuit keeps the flow steady. Same job. Far less heat."
+    },
+    {
+      "id": "microwave",
+      "title": "How a Microwave Oven Works",
+      "category": "home",
+      "format": "cutaway",
+      "playlist": "Home Secrets",
+      "tags": ["microwave", "how it works", "shorts"],
+      "captions": ["A magnetron makes waves", "Water molecules wiggle", "Wiggle is heat"],
+      "script": "A microwave oven hides a magnetron, a tube that makes short radio waves. Those waves make water molecules in food rotate back and forth. Motion is heat, so the food warms from the water inside it. The metal walls bounce the waves. The mesh in the door is a cage with holes too small for those waves to escape."
+    },
+    {
+      "id": "fridge-magnet",
+      "title": "How a Fridge Magnet Works",
+      "category": "home",
+      "format": "cutaway",
+      "playlist": "Home Secrets",
+      "tags": ["magnet", "how it works", "shorts"],
+      "captions": ["Tiny magnetic domains", "The door is steel", "Like poles push. Steel pulls."],
+      "script": "A fridge magnet is a sandwich of plastic and a magnetic sheet. Inside the sheet, tiny regions called domains all point the same way. The fridge door is steel, which can be magnetized. The field pulls the steel, so the magnet sticks. Paper is not steel, so the magnet holds a note by pinching it against the door."
+    },
+    {
+      "id": "popcorn",
+      "title": "How Popcorn Pops",
+      "category": "home",
+      "format": "cutaway",
+      "playlist": "Home Secrets",
+      "tags": ["popcorn", "how it works", "shorts"],
+      "captions": ["A drop of water inside", "Heat makes steam", "The hull explodes into a flake"],
+      "script": "A popcorn kernel is a seed with a drop of water trapped under a hard hull. Heat turns that water into steam. Pressure builds. Around two hundred degrees Celsius the hull splits and the steamed starch bursts out, then cools into the white flake we eat. No pop without that hidden water."
+    },
+    {
+      "id": "ice-tray",
+      "title": "How Ice Forms in a Tray",
+      "category": "home",
+      "format": "cutaway",
+      "playlist": "Home Secrets",
+      "tags": ["ice", "how it works", "shorts"],
+      "captions": ["Water molecules slow down", "They lock into a crystal", "Ice takes more space"],
+      "script": "In the freezer, water molecules slow down. They stop sliding past each other and lock into a repeating crystal. That crystal is ice, and it takes more space than liquid water, which is why a full tray can dome up. Air in the water becomes the little clouds you see inside a cube."
+    },
+    {
+      "id": "bicycle-gears",
+      "title": "How Bicycle Gears Work",
+      "category": "move",
+      "format": "cutaway",
+      "playlist": "Move Along",
+      "tags": ["bicycle", "gears", "how it works", "shorts"],
+      "captions": ["Big ring, easy spin", "Small ring, more force", "The chain is the messenger"],
+      "script": "Bicycle gears change how far you go per pedal turn. A big front ring and a small rear cog move you far with each spin, good for flats. A small front ring and a big rear cog multiply your force, good for hills. The chain carries the motion. Shifters only decide which pair of teeth the chain sits on."
+    },
+    {
+      "id": "skateboard-bearings",
+      "title": "How Skateboard Bearings Work",
+      "category": "move",
+      "format": "cutaway",
+      "playlist": "Move Along",
+      "tags": ["skateboard", "how it works", "shorts"],
+      "captions": ["Balls in a race", "The wheel spins around them", "Less rub, more roll"],
+      "script": "A skateboard wheel hides a bearing: two metal rings with tiny balls between them. The inner ring grips the axle. The outer ring grips the wheel. The balls roll instead of dragging, so friction stays low. A little oil keeps the balls sliding in their race. No balls, the wheel would grind."
+    },
+    {
+      "id": "elevator",
+      "title": "How an Elevator Works",
+      "category": "move",
+      "format": "assembly",
+      "playlist": "Move Along",
+      "tags": ["elevator", "how it works", "shorts"],
+      "captions": ["A car and a counterweight", "Cables over a pulley", "Motors lift the difference"],
+      "script": "An elevator is a car, cables, and a counterweight. The weight is close to the car plus an average load, so the motor only lifts the difference, not the whole room of people. Steel cables run over a pulley at the top. Brakes clamp if anything slips. You rise because a matching mass goes down."
+    },
+    {
+      "id": "escalator",
+      "title": "How an Escalator Works",
+      "category": "move",
+      "format": "assembly",
+      "playlist": "Move Along",
+      "tags": ["escalator", "how it works", "shorts"],
+      "captions": ["A loop of stairs", "Each step is a triangle", "They flatten at the ends"],
+      "script": "An escalator is a loop of stairs on a chain. Each step is a wedge that stays level while the chain climbs. At the top and bottom the wedges flatten into a floor so you can walk off. A motor drives the chain. A handrail belt moves at the same speed as the steps so your hand and feet agree."
+    },
+    {
+      "id": "airplane",
+      "title": "How an Airplane Flies",
+      "category": "sky",
+      "format": "assembly",
+      "playlist": "Sky & Water",
+      "tags": ["airplane", "flight", "how it works", "shorts"],
+      "captions": ["Wings push air down", "Air pushes the plane up", "Thrust fights drag"],
+      "script": "An airplane flies because its wings push air down. Fast air over a shaped wing, plus a slight tilt, sends a stream downward. By reaction, the wing is pushed up. That upward push is lift. Engines make thrust to fight drag. The tail keeps the nose pointed. Lift, thrust, weight, drag. Four forces. One flight."
+    },
+    {
+      "id": "helicopter",
+      "title": "How a Helicopter Flies",
+      "category": "sky",
+      "format": "assembly",
+      "playlist": "Sky & Water",
+      "tags": ["helicopter", "how it works", "shorts"],
+      "captions": ["Blades are spinning wings", "Tilt the disk to go", "A tail rotor stops spin"],
+      "script": "A helicopter blade is a spinning wing. Spin fast enough and the blades push air down, so the craft goes up. Tilt the whole spinning disk forward and some of that push becomes forward motion. The body would spin the other way, so a tail rotor or extra rotor pushes sideways to keep the nose still."
+    },
+    {
+      "id": "jet-engine",
+      "title": "How a Jet Engine Works",
+      "category": "sky",
+      "format": "cutaway",
+      "playlist": "Sky & Water",
+      "tags": ["jet engine", "how it works", "shorts"],
+      "captions": ["Suck, squeeze, burn, blow", "Hot gas races out the back", "The plane is pushed forward"],
+      "script": "A jet engine is suck, squeeze, burn, blow. A fan sucks in air. Compressors squeeze it. Fuel burns in that tight air and the gas explodes backward. A turbine steals a little energy to keep the fan spinning. The rest of the fast exhaust pushes the engine, and the airplane, forward."
+    },
+    {
+      "id": "airplane-window",
+      "title": "How an Airplane Window Works",
+      "category": "sky",
+      "format": "cutaway",
+      "playlist": "Sky & Water",
+      "tags": ["airplane", "window", "how it works", "shorts"],
+      "captions": ["Three panes of plastic", "A tiny hole is on purpose", "The inner pane is for you"],
+      "script": "An airplane window is three panes. The outer pane holds the sky pressure. The middle pane is the backup. The inner pane is a scratch shield for fingers. The little hole at the bottom is not a defect. It lets the middle space breathe so only the strong outer pane takes the squeeze of high altitude."
+    },
+    {
+      "id": "parachute",
+      "title": "How a Parachute Works",
+      "category": "sky",
+      "format": "assembly",
+      "playlist": "Sky & Water",
+      "tags": ["parachute", "how it works", "shorts"],
+      "captions": ["A big canopy catches air", "Drag grows huge", "You fall slowly enough"],
+      "script": "A parachute is a bag that catches air. As you fall, air piles up under the canopy and drag becomes huge. That drag almost matches your weight, so you stop speeding up and drift instead. Lines keep the canopy open and facing the wind. A slider and vents help it inflate in order, not in a snap."
+    },
+    {
+      "id": "sailboat",
+      "title": "How a Sailboat Moves",
+      "category": "sky",
+      "format": "assembly",
+      "playlist": "Sky & Water",
+      "tags": ["sailboat", "how it works", "shorts"],
+      "captions": ["Sails are wings for wind", "The keel fights sideways slip", "Forward is the leftover force"],
+      "script": "A sail is a wing standing in the wind. Air moving over the curved cloth makes a pull. Part of that pull is sideways, but the keel in the water fights sideways slip. What remains is a forward nudge. Change the angle of the sail and you change that leftover force. Wind in. Boat on."
+    },
+    {
+      "id": "submarine-hatch",
+      "title": "How a Submarine Hatch Seals",
+      "category": "sky",
+      "format": "cutaway",
+      "playlist": "Sky & Water",
+      "tags": ["submarine", "how it works", "shorts"],
+      "captions": ["A heavy lid", "A rubber gasket", "Water pressure helps it seal"],
+      "script": "A submarine hatch is a heavy lid on a rubber gasket. Dogs, which are strong clamps, pull the lid onto the seal. Deeper water actually helps. Outside pressure presses the lid tighter against the gasket. That is why hatches open inward or use a shape that the sea itself holds shut."
+    },
+    {
+      "id": "motorcycle",
+      "title": "How a Motorcycle Balances",
+      "category": "move",
+      "format": "assembly",
+      "playlist": "Move Along",
+      "tags": ["motorcycle", "how it works", "shorts"],
+      "captions": ["Two wheels want to fall", "Steer into the lean", "Speed makes it easier"],
+      "script": "A motorcycle stays up by steering into a lean. If it starts to fall left, the rider or the geometry turns slightly left. The bike drives under the fall and stands up. Gyroscopic spin of the wheels helps a little. Slow parking-lot speed needs more wiggle. Fast speed needs tiny corrections."
+    },
+    {
+      "id": "blinking",
+      "title": "How Blinking Works",
+      "category": "body",
+      "format": "cutaway",
+      "playlist": "Nature Tricks",
+      "tags": ["eyes", "body", "how it works", "shorts"],
+      "captions": ["A wipe of salty water", "Oil keeps it from drying", "It happens without thinking"],
+      "script": "A blink is a windshield wipe for your eye. The eyelid spreads a thin sandwich of oil, water, and mucus. The water washes dust. The oil slows drying. Nerves fire on a timer, and also when something comes close. You rarely notice because the brain edits the blackout out of what you see."
+    },
+    {
+      "id": "tasting",
+      "title": "How Tasting Works",
+      "category": "body",
+      "format": "cutaway",
+      "playlist": "Nature Tricks",
+      "tags": ["taste", "body", "how it works", "shorts"],
+      "captions": ["Taste buds are sensors", "Saliva carries the food", "Smell does most of flavor"],
+      "script": "Taste begins when saliva dissolves food and washes it over buds on the tongue. Those buds report sweet, salty, sour, bitter, and savory. Most of what people call flavor is actually smell, traveling up the back of the nose. The brain merges taste, smell, and mouth feel into one idea: lunch."
+    },
+    {
+      "id": "heartbeat",
+      "title": "How a Heartbeat Pumps",
+      "category": "body",
+      "format": "cutaway",
+      "playlist": "Nature Tricks",
+      "tags": ["heart", "body", "how it works", "shorts"],
+      "captions": ["Two squeezes", "Valves keep one-way flow", "Blood goes out and back"],
+      "script": "A heart is a two-sided pump. One side sends blood to the lungs for oxygen. The other side sends that blood to the body. Valves open only one way, like doors in a hallway. A squeeze, a rest, a squeeze. That rhythm is the heartbeat you can feel in your wrist."
+    },
+    {
+      "id": "ear-balance",
+      "title": "How Ears Help You Balance",
+      "category": "body",
+      "format": "cutaway",
+      "playlist": "Nature Tricks",
+      "tags": ["ears", "balance", "how it works", "shorts"],
+      "captions": ["Tiny loops of fluid", "Crystals sense tilt", "Your brain maps which way is up"],
+      "script": "Deep in each ear are three loops filled with fluid. When you turn, the fluid lags and tiny hairs feel it. Nearby, tiny crystals sit on a jelly. Tilt your head and the crystals slide, telling the brain which way is down. Eyes and feet add more clues. Together they keep you upright."
+    },
+    {
+      "id": "sky-blue",
+      "title": "Why the Sky Is Blue",
+      "category": "nature",
+      "format": "cutaway",
+      "playlist": "Nature Tricks",
+      "tags": ["sky", "science", "how it works", "shorts"],
+      "captions": ["Sunlight is many colors", "Air scatters blue most", "The rest reaches the ground"],
+      "script": "Sunlight is a mix of colors. Air molecules scatter short blue waves much more than long red waves. Blue light gets bounced all over the sky, so wherever you look in daytime, you see that bounced blue. At sunset the light travels farther, the blue is scattered away, and reds remain."
+    },
+    {
+      "id": "tree-drinks",
+      "title": "How a Tree Drinks Water",
+      "category": "nature",
+      "format": "cutaway",
+      "playlist": "Nature Tricks",
+      "tags": ["trees", "nature", "how it works", "shorts"],
+      "captions": ["Roots find water", "Tiny tubes climb the trunk", "Leaves pull as they breathe"],
+      "script": "A tree drinks from the ground. Roots take in water. Tiny tubes called xylem run up the trunk like straws. At the leaves, water evaporates into the air. That evaporation pulls the whole chain upward, molecule by molecule. No pump in the trunk. The sky does the pulling."
+    },
+    {
+      "id": "honeycomb",
+      "title": "How Honeycomb Is Built",
+      "category": "nature",
+      "format": "assembly",
+      "playlist": "Nature Tricks",
+      "tags": ["bees", "honeycomb", "how it works", "shorts"],
+      "captions": ["Wax from the bees", "Hexagons pack tight", "Strong walls, little wax"],
+      "script": "Bees build comb from wax they make on their bodies. They shape it into hexagons because six-sided cells pack together with almost no wasted space. Shared walls mean less wax for more honey. The cells hold nectar until it thickens into honey, then they cap them with more wax."
+    },
+    {
+      "id": "lightning",
+      "title": "How Lightning Happens",
+      "category": "nature",
+      "format": "cutaway",
+      "playlist": "Nature Tricks",
+      "tags": ["lightning", "weather", "how it works", "shorts"],
+      "captions": ["Ice in a cloud rubs", "Charge builds up", "The air becomes a path"],
+      "script": "Inside a storm, ice and water droplets collide and sort electric charge. The bottom of the cloud goes negative. The ground below goes positive. When the difference is huge, the air itself breaks down and becomes a path. Current leaps. We see the path glow. That glow is lightning. Thunder is the air exploding outward from the heat."
+    },
+    {
+      "id": "seed-sprout",
+      "title": "How a Seed Opens",
+      "category": "nature",
+      "format": "cutaway",
+      "playlist": "Nature Tricks",
+      "tags": ["seeds", "plants", "how it works", "shorts"],
+      "captions": ["Water in", "The coat splits", "A root goes down first"],
+      "script": "A seed is a plant with a lunchbox and a coat. Water soaks in. The coat splits. A root heads down for more water. Then a shoot heads up toward light. The lunchbox, called endosperm or cotyledon, feeds that first climb until leaves can make food from the sun."
+    },
+    {
+      "id": "qr-code",
+      "title": "How a QR Code Works",
+      "category": "tech",
+      "format": "cutaway",
+      "playlist": "Quiet Tech",
+      "tags": ["qr code", "how it works", "shorts"],
+      "captions": ["Squares are bits", "Finder patterns mark the corners", "A phone reads the grid"],
+      "script": "A QR code is a grid of black and white squares. Three big squares in the corners tell a camera which way is up. The other squares are bits, ones and zeros, that store a web address or a message. Error squares are extra on purpose, so a smudge still reads. The phone turns the grid back into text."
+    },
+    {
+      "id": "barcode",
+      "title": "How a Barcode Works",
+      "category": "tech",
+      "format": "cutaway",
+      "playlist": "Quiet Tech",
+      "tags": ["barcode", "how it works", "shorts"],
+      "captions": ["Wide and narrow bars", "A laser sees the pattern", "Numbers hide in the widths"],
+      "script": "A barcode is a row of wide and narrow bars. A scanner shines light and reads the pattern of reflection. Each group of bars stands for a number. Guard bars mark the start and end. The last number is a check, a little math that catches a misread. The store computer already knows the price."
+    },
+    {
+      "id": "speaker-cone",
+      "title": "How a Speaker Makes Sound",
+      "category": "tech",
+      "format": "cutaway",
+      "playlist": "Quiet Tech",
+      "tags": ["speaker", "sound", "how it works", "shorts"],
+      "captions": ["Electricity into a coil", "The coil sits in a magnet", "The cone pushes air"],
+      "script": "A speaker is a paper or plastic cone glued to a coil of wire. The coil sits in a magnet. Electricity in the coil makes a changing magnetic field, so the coil jumps in and out. The cone pushes air. Those air pushes are sound. Fast jumps are high notes. Slow jumps are low notes."
+    },
+    {
+      "id": "camera-shutter",
+      "title": "How a Camera Shutter Works",
+      "category": "tech",
+      "format": "cutaway",
+      "playlist": "Quiet Tech",
+      "tags": ["camera", "how it works", "shorts"],
+      "captions": ["Blades or a rolling curtain", "A timed opening", "Light paints the picture"],
+      "script": "A camera shutter is a timed door for light. Mechanical shutters use thin blades or two curtains that chase each other across the sensor. Open longer and more light arrives, which can blur motion. Open shorter and the moment is frozen. Phone cameras often fake this with the sensor turning on and off very fast."
+    },
+    {
+      "id": "wifi-radio",
+      "title": "How Wi-Fi Carries Data",
+      "category": "tech",
+      "format": "cutaway",
+      "playlist": "Quiet Tech",
+      "tags": ["wifi", "radio", "how it works", "shorts"],
+      "captions": ["Invisible radio waves", "Ones and zeros ride them", "Your device talks back"],
+      "script": "Wi-Fi is a radio conversation. A router wiggles electric current in an antenna, which makes invisible waves. Those waves are shaped into patterns that stand for ones and zeros. Your device hears the pattern with its own antenna and talks back the same way. Walls weaken the waves. That is why a far room is slower."
+    },
+    {
+      "id": "lock",
+      "title": "How a Padlock Works",
+      "category": "pocket",
+      "format": "cutaway",
+      "playlist": "Pocket & Desk",
+      "tags": ["lock", "how it works", "shorts"],
+      "captions": ["Pins of different heights", "The key lifts each pin", "A cylinder can then turn"],
+      "script": "A padlock hides pins of different heights. A spring pushes each pin so it blocks a cylinder from turning. The right key has matching bumps. Those bumps lift every pin to one even line. Then the cylinder can turn and the shackle pops free. The wrong key leaves at least one pin in the way."
+    },
+    {
+      "id": "wristwatch",
+      "title": "How a Wristwatch Ticks",
+      "category": "pocket",
+      "format": "cutaway",
+      "playlist": "Pocket & Desk",
+      "tags": ["watch", "how it works", "shorts"],
+      "captions": ["A crystal wiggles", "A circuit counts the wiggles", "Hands or digits show the count"],
+      "script": "A quartz watch uses a tiny crystal that wiggles at a steady rate when electricity tickles it. A small circuit counts those wiggles. After the right count, it moves a motor one step, or it updates the digits. The battery only feeds that circuit. The crystal is the drummer that keeps time."
+    },
+    {
+      "id": "eyeglasses",
+      "title": "How Eyeglasses Help You See",
+      "category": "pocket",
+      "format": "cutaway",
+      "playlist": "Pocket & Desk",
+      "tags": ["glasses", "how it works", "shorts"],
+      "captions": ["A lens bends light", "It aims the picture on the retina", "Clearer focus, same world"],
+      "script": "Eyeglasses are carefully shaped lenses. If your eye focuses an image too early or too late, the world looks smeared. A convex or concave lens bends incoming light so the picture lands on the retina, the screen at the back of the eye. The world did not change. The path of light did."
+    },
+    {
+      "id": "car-brakes",
+      "title": "How Car Brakes Stop a Wheel",
+      "category": "move",
+      "format": "cutaway",
+      "playlist": "Move Along",
+      "tags": ["brakes", "car", "how it works", "shorts"],
+      "captions": ["A pedal pushes fluid", "Pads squeeze a disc", "Friction turns speed into heat"],
+      "script": "Car brakes turn speed into heat. Your foot pushes a pedal. That force travels through brake fluid in sealed tubes, equally to each wheel. Pads then squeeze a spinning metal disc. Friction slows the disc, so the wheel slows. The heat blows into the air. That is why brake discs get hot."
+    }
+  ]
+}

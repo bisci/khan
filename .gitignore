@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.pglite/
+output/
+__pycache__/
+*.pyc
+.env
+.env.local
+.vercel
+*.mp4
+*.mp3
+!.gitkeep

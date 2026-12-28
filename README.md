@@ -1,1 +1,23 @@
-# khan sab
+# Simply How
+
+English how-it-works YouTube Shorts. Two videos every day, twelve hours apart. Calm explainers for kids and grandparents — pens, zippers, planes, bikes, not a car channel.
+
+## Factory
+
+```bash
+pip install -r requirements.txt
+python -m pipeline.run render --topic ballpoint-pen --slot morning
+python -m pipeline.run today          # both of today's videos; uploads if OAuth env is set
+python -m pipeline.run daily --slot morning
+```
+
+Outputs land in `output/` (gitignored).
+
+## YouTube (one-time)
+
+1. Google Cloud → enable **YouTube Data API v3** → OAuth client.
+2. Bind `YOUTUBE_CLIENT_ID` and `YOUTUBE_CLIENT_SECRET` in [App Secrets](https://cursor.com/dashboard/apps/security/secrets). Never paste them in chat.
+3. Open the studio app → **Connect YouTube**.
+4. For GitHub Actions, add the same two names plus `YOUTUBE_REFRESH_TOKEN` as repository secrets.
+
+Cadence: 08:00 and 20:00 America/New_York.
