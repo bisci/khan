@@ -1,4 +1,3 @@
-import { randomBytes } from "node:crypto";
 import { sql } from "../../../../lib/db";
 import { allowSameOriginWrite, requireViewer } from "../../../../lib/guard";
 import { originFrom } from "../../../../lib/origin";
@@ -23,21 +22,38 @@ export async function POST(request: Request) {
     return Response.redirect(new URL("/?need=youtube", home), 303);
   }
   if (!origin) {
-    return new Response("Missing origin", { status: 400, headers: { "content-type": "text/plain; charset=utf-8" } });
+    return new Response("Missing origin", { status: 400 });
   }
-  const state = randomBytes(16).toString("hex");
-  const redirectUri = `${origin}/api/youtube/callback`;
+
+  const device = await fetch("https://oauth2.googleapis.com/device/code", {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ client_id: clientId, scope: SCOPES }),
+  });
+  if (device.ok) {
+    const body = (await device.json()) as {
+      device_code?: string;
+      user_code?: string;
+      verification_url?: string;
+    };
+    if (body.device_code && body.user_code) {
+      await sql(
+        "update youtube_oauth set oauth_state = $1, oauth_redirect = $2, updated_at = now() where id = 1",
+        [body.device_code, body.verification_url || "https://www.google.com/device"],
+      );
+      const next = new URL("/youtube-connect", origin);
+      next.searchParams.set("user", body.user_code);
+      next.searchParams.set("verify", body.verification_url || "https://www.google.com/device");
+      return Response.redirect(next, 303);
+    }
+  }
+
+  const loopback = "http://127.0.0.1";
   await sql(
     "update youtube_oauth set oauth_state = $1, oauth_redirect = $2, updated_at = now() where id = 1",
-    [state, redirectUri],
+    ["loopback", loopback],
   );
-  const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
-  url.searchParams.set("client_id", clientId);
-  url.searchParams.set("redirect_uri", redirectUri);
-  url.searchParams.set("response_type", "code");
-  url.searchParams.set("scope", SCOPES);
-  url.searchParams.set("access_type", "offline");
-  url.searchParams.set("prompt", "consent");
-  url.searchParams.set("state", state);
-  return Response.redirect(url.toString(), 302);
+  const next = new URL("/youtube-connect", origin);
+  next.searchParams.set("mode", "paste");
+  return Response.redirect(next, 303);
 }

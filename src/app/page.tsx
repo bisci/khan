@@ -44,21 +44,13 @@ export default async function Home({
         <div className="card warn">
           <p className="status">YouTube Connect pehle keys maangta hai</p>
           <p>
-            Ye button Google login nahi hai. Pehle Google Cloud se Client ID aur Secret{" "}
+            Google <code>apps.grok.bot</code> ko Web redirect ke tor par accept nahi karta. Is
+            form par Application type <strong>Desktop app</strong> choose karo — redirect URI
+            mat bharo. Create ke baad Client ID aur Secret{" "}
             <a href="https://cursor.com/dashboard/apps/security/secrets" style={{ color: "var(--gold)" }}>
               App Secrets
             </a>{" "}
-            mein daalo — chat mein nahi. Redirect URI:{" "}
-            <code>https://simply-how.apps.grok.bot/api/youtube/callback</code>
-          </p>
-          <p>
-            Steps:{" "}
-            <a href="https://console.cloud.google.com/" style={{ color: "var(--gold)" }}>
-              Google Cloud Console
-            </a>{" "}
-            → project → enable YouTube Data API v3 → Credentials → OAuth client (Web) → yeh
-            redirect URI add karo → Client ID + Secret ko App Secrets form mein save karo → phir
-            yahan wapas Connect YouTube.
+            mein daalo (chat mein nahi).
           </p>
         </div>
       ) : null}
