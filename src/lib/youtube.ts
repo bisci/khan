@@ -248,6 +248,61 @@ const FIRST_SHORTS: FirstShort[] = [
     playlist: "Pocket & Desk",
     delayHours: 12,
   },
+  {
+    topicId: "airplane",
+    file: "airplane.mp4",
+    thumb: "airplane.jpg",
+    title: "How an Airplane Flies",
+    script:
+      "An airplane flies because its wings push air down. Fast air over a shaped wing, plus a slight tilt, sends a stream downward. By reaction, the wing is pushed up. That upward push is lift. Engines make thrust to fight drag. The tail keeps the nose pointed. Lift, thrust, weight, drag. Four forces. One flight.",
+    tags: ["airplane", "flight", "how it works", "shorts"],
+    playlist: "Sky & Water",
+    delayHours: 0,
+  },
+  {
+    topicId: "bicycle-gears",
+    file: "bicycle-gears.mp4",
+    thumb: "bicycle-gears.jpg",
+    title: "How Bicycle Gears Work",
+    script:
+      "Bicycle gears change how far you go per pedal turn. A big front ring and a small rear cog move you far with each spin, good for flats. A small front ring and a big rear cog multiply your force, good for hills. The chain carries the motion. Shifters only decide which pair of teeth the chain sits on.",
+    tags: ["bicycle", "gears", "how it works", "shorts"],
+    playlist: "Move Along",
+    delayHours: 0,
+  },
+  {
+    topicId: "popcorn",
+    file: "popcorn.mp4",
+    thumb: "popcorn.jpg",
+    title: "How Popcorn Pops",
+    script:
+      "A popcorn kernel is a seed with a drop of water trapped under a hard hull. Heat turns that water into steam. Pressure builds. Around two hundred degrees Celsius the hull splits and the steamed starch bursts out, then cools into the white flake we eat. No pop without that hidden water.",
+    tags: ["popcorn", "how it works", "shorts"],
+    playlist: "Home Secrets",
+    delayHours: 0,
+  },
+  {
+    topicId: "lock",
+    file: "lock.mp4",
+    thumb: "lock.jpg",
+    title: "How a Padlock Works",
+    script:
+      "A padlock hides pins of different heights. A spring pushes each pin so it blocks a cylinder from turning. The right key has matching bumps. Those bumps lift every pin to one even line. Then the cylinder can turn and the shackle pops free. The wrong key leaves at least one pin in the way.",
+    tags: ["lock", "how it works", "shorts"],
+    playlist: "Pocket & Desk",
+    delayHours: 0,
+  },
+  {
+    topicId: "velcro",
+    file: "velcro.mp4",
+    thumb: "velcro.jpg",
+    title: "How Velcro Works",
+    script:
+      "Velcro copies burrs on a dog. One strip is covered with tiny stiff hooks. The other strip is a forest of soft loops. Press them together and thousands of hooks catch loops. Peel them apart and they let go, ready to catch again. No glue. Just shape.",
+    tags: ["velcro", "how it works", "shorts"],
+    playlist: "Pocket & Desk",
+    delayHours: 0,
+  },
 ];
 
 async function readMedia(name: string): Promise<Buffer> {
@@ -345,7 +400,9 @@ async function addToNamedPlaylist(token: string, playlistTitle: string, videoId:
   });
 }
 
-export async function publishFirstShorts(topicId?: string): Promise<{ videos: { title: string; videoId: string }[] }> {
+export async function publishFirstShorts(
+  topicId?: string,
+): Promise<{ videos: { title: string; videoId: string }[]; done: boolean }> {
   try {
     await optimizeConnectedChannel();
   } catch (error) {
@@ -356,7 +413,16 @@ export async function publishFirstShorts(topicId?: string): Promise<{ videos: { 
   );
   const token = await youtubeAccessToken();
   const videos: { title: string; videoId: string }[] = [];
-  const wanted = topicId ? FIRST_SHORTS.filter((item) => item.topicId === topicId) : FIRST_SHORTS.slice(0, 1);
+  const alreadyAll = await sql<{ topic_id: string }>("select topic_id from youtube_uploads");
+  const have = new Set(alreadyAll.map((row) => row.topic_id));
+  const pending = FIRST_SHORTS.filter((item) => !have.has(item.topicId));
+  const wanted = topicId
+    ? FIRST_SHORTS.filter((item) => item.topicId === topicId)
+    : pending.slice(0, 1);
+  if (wanted.length === 0) {
+    await recordOk();
+    return { videos: [], done: true };
+  }
   for (const short of wanted) {
     const already = await sql<{ video_id: string }>(
       "select video_id from youtube_uploads where topic_id = $1",
@@ -426,8 +492,9 @@ export async function publishFirstShorts(topicId?: string): Promise<{ videos: { 
       }
     }
   }
+  const left = pending.filter((item) => !wanted.some((w) => w.topicId === item.topicId));
   await recordOk();
-  return { videos };
+  return { videos, done: left.length === 0 };
 }
 
 export { recordError };

@@ -23,9 +23,9 @@ export async function POST(request: Request) {
     topic = "";
   }
   try {
-    const result = await publishFirstShorts(topic || "ballpoint-pen");
+    const result = await publishFirstShorts(topic || undefined);
     if (wantsJson) {
-      return Response.json({ ok: true, videos: result.videos });
+      return Response.json({ ok: true, videos: result.videos, done: result.done });
     }
     const origin = originFrom(request) || "https://simply-how.apps.grok.bot";
     const next = new URL("/", origin);
