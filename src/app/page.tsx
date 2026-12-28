@@ -12,13 +12,14 @@ type SocialRow = {
 export default async function Home({
   searchParams,
 }: {
-  searchParams: Promise<{ need?: string; optimized?: string; channel?: string; uploaded?: string }>;
+  searchParams: Promise<{ need?: string; optimized?: string; channel?: string; uploaded?: string; why?: string }>;
 }) {
   const q = await searchParams;
   const need = q.need;
   const optimized = q.optimized;
   const optimizedChannel = q.channel;
   const uploaded = q.uploaded;
+  const why = q.why;
   const ytKeys = Boolean(process.env.YOUTUBE_CLIENT_ID?.trim() && process.env.YOUTUBE_CLIENT_SECRET?.trim());
   const fbKeys = Boolean(process.env.FACEBOOK_APP_ID?.trim() && process.env.FACEBOOK_APP_SECRET?.trim());
   const ttKeys = Boolean(process.env.TIKTOK_CLIENT_KEY?.trim() && process.env.TIKTOK_CLIENT_SECRET?.trim());
@@ -78,8 +79,12 @@ export default async function Home({
           </button>
         </form>
         <AutoFirstRun run={Boolean(ytOn && posted.length === 0 && uploaded !== "fail")} />
-        {ytOn && posted.length === 0 && uploaded !== "1" ? (
-          <p>Studio page kholo ya refresh — pehli Shorts aur channel optimize khud start honge.</p>
+        {ytOn ? (
+          <form action="/api/youtube/publish-first" method="post" style={{ marginTop: 12 }}>
+            <button type="submit" className="button">
+              Upload first Shorts
+            </button>
+          </form>
         ) : null}
         {optimized === "1" ? (
           <p className="ok">
@@ -96,7 +101,13 @@ export default async function Home({
           <p className="ok">First Shorts are on YouTube (pen public now, zipper in 12 hours).</p>
         ) : null}
         {uploaded === "fail" ? (
-          <p className="wait">Upload failed. Stay on this page, wait a minute, click Upload first Shorts once.</p>
+          <p className="wait">
+            {why === "file"
+              ? "Server ko video file nahi mili. Page par Upload first Shorts dubara dabao after this update."
+              : why === "token"
+                ? "YouTube token expired. Connect YouTube ek baar phir, phir Upload first Shorts."
+                : "YouTube ne upload reject kiya (testing app, quota, ya video API). Upload first Shorts dubara dabao."}
+          </p>
         ) : null}
         {posted.length > 0 ? (
           <ul>

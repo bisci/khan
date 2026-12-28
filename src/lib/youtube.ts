@@ -107,15 +107,16 @@ export async function optimizeConnectedChannel(): Promise<{ title: string; playl
     channel?: Record<string, string>;
     image?: unknown;
   };
-  const channelBrand = { ...(branding.channel ?? {}) };
-  channelBrand.description = CHANNEL_ABOUT;
-  channelBrand.keywords = CHANNEL_KEYWORDS;
-  channelBrand.defaultLanguage = "en";
   await ytPut("channels?part=brandingSettings", token, {
     id: channel.id,
     brandingSettings: {
-      ...branding,
-      channel: channelBrand,
+      image: branding.image,
+      channel: {
+        title: channel.snippet?.title || "Ai Automation",
+        description: CHANNEL_ABOUT,
+        keywords: CHANNEL_KEYWORDS,
+        defaultLanguage: "en",
+      },
     },
   });
 
@@ -187,8 +188,20 @@ const FIRST_SHORTS: FirstShort[] = [
   },
 ];
 
-function shortsDir(): string {
-  return path.join(process.cwd(), "public", "first-shorts");
+async function readMedia(name: string): Promise<Buffer> {
+  const dirs = [
+    path.join(process.cwd(), "public", "first-shorts"),
+    path.join(process.cwd(), "src", "app", "api", "youtube", "publish-first", "media"),
+    path.join(process.cwd(), "media"),
+  ];
+  for (const dir of dirs) {
+    try {
+      return await readFile(path.join(dir, name));
+    } catch {
+      continue;
+    }
+  }
+  throw new Error("first-shorts-missing");
 }
 
 async function uploadResumableVideo(
@@ -266,7 +279,14 @@ async function addToNamedPlaylist(token: string, playlistTitle: string, videoId:
 }
 
 export async function publishFirstShorts(): Promise<{ videos: { title: string; videoId: string }[] }> {
-  await optimizeConnectedChannel();
+  try {
+    await optimizeConnectedChannel();
+  } catch {
+    /* About can fail on extra branding fields; still upload */
+  }
+  await sql(
+    "create table if not exists youtube_uploads (topic_id text primary key, video_id text not null default '', title text not null default '', uploaded_at timestamptz not null default now())",
+  );
   const token = await youtubeAccessToken();
   const videos: { title: string; videoId: string }[] = [];
   for (const short of FIRST_SHORTS) {
@@ -278,10 +298,9 @@ export async function publishFirstShorts(): Promise<{ videos: { title: string; v
       videos.push({ title: short.title, videoId: already[0].video_id });
       continue;
     }
-    const file = await readFile(path.join(shortsDir(), short.file));
+    const file = await readMedia(short.file);
     const status: Record<string, unknown> = {
       selfDeclaredMadeForKids: false,
-      containsSyntheticMedia: true,
       embeddable: true,
       license: "youtube",
       publicStatsViewable: true,
@@ -307,7 +326,7 @@ export async function publishFirstShorts(): Promise<{ videos: { title: string; v
       status,
     );
     try {
-      const thumb = await readFile(path.join(shortsDir(), short.thumb));
+      const thumb = await readMedia(short.thumb);
       await setThumbnail(token, videoId, thumb);
     } catch {
       /* thumbnail is optional */
