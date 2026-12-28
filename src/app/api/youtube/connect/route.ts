@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { sql } from "../../../../lib/db";
+import { allowSameOriginWrite, requireViewer } from "../../../../lib/guard";
 
 const SCOPES = [
   "https://www.googleapis.com/auth/youtube.upload",
@@ -9,7 +10,9 @@ const SCOPES = [
 
 function originFrom(request: Request): string {
   const origin = request.headers.get("origin");
-  if (origin && /^https?:\/\//i.test(origin)) return origin.replace(/\/$/, "");
+  if (origin && /^https?:\/\//i.test(origin) && origin !== "null") {
+    return origin.replace(/\/$/, "");
+  }
   const referer = request.headers.get("referer");
   if (referer) {
     try {
@@ -18,19 +21,29 @@ function originFrom(request: Request): string {
       /* ignore */
     }
   }
-  return new URL(request.url).origin;
+  return "";
 }
 
-export async function GET(request: Request) {
+export async function POST(request: Request) {
+  const identity = await requireViewer(request);
+  if (identity instanceof Response) return identity;
+  if (!allowSameOriginWrite(request)) {
+    return new Response("Forbidden", { status: 403, headers: { "content-type": "text/plain; charset=utf-8" } });
+  }
+
   const clientId = process.env.YOUTUBE_CLIENT_ID?.trim() ?? "";
   if (!clientId) {
     return new Response(
-      "YOUTUBE_CLIENT_ID is not bound yet. Add it under App Secrets, then try Connect again.",
+      "YouTube is not connected on this studio yet. You can still preview the channel plan on this page.",
       { status: 503, headers: { "content-type": "text/plain; charset=utf-8" } },
     );
   }
+  const origin = originFrom(request);
+  if (!origin) {
+    return new Response("Missing origin", { status: 400, headers: { "content-type": "text/plain; charset=utf-8" } });
+  }
   const state = randomBytes(16).toString("hex");
-  const redirectUri = `${originFrom(request)}/api/youtube/callback`;
+  const redirectUri = `${origin}/api/youtube/callback`;
   await sql(
     "update youtube_oauth set oauth_state = $1, oauth_redirect = $2, updated_at = now() where id = 1",
     [state, redirectUri],

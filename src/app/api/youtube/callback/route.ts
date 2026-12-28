@@ -1,6 +1,8 @@
 import { sql } from "../../../../lib/db";
+import { requireViewer } from "../../../../lib/guard";
 
 function originFrom(request: Request): string {
+  const rowsOrigin = "";
   const referer = request.headers.get("referer");
   if (referer) {
     try {
@@ -9,10 +11,13 @@ function originFrom(request: Request): string {
       /* ignore */
     }
   }
-  return new URL(request.url).origin;
+  return rowsOrigin;
 }
 
 export async function GET(request: Request) {
+  const identity = await requireViewer(request);
+  if (identity instanceof Response) return identity;
+
   const url = new URL(request.url);
   const err = url.searchParams.get("error");
   if (err) {
@@ -32,9 +37,15 @@ export async function GET(request: Request) {
   const clientId = process.env.YOUTUBE_CLIENT_ID?.trim() ?? "";
   const clientSecret = process.env.YOUTUBE_CLIENT_SECRET?.trim() ?? "";
   if (!clientId || !clientSecret) {
-    return new Response("Missing Google client keys.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8" } });
+    return new Response("YouTube keys are not set on this studio yet.", {
+      status: 503,
+      headers: { "content-type": "text/plain; charset=utf-8" },
+    });
   }
-  const redirectUri = rows[0]?.oauth_redirect || `${originFrom(request)}/api/youtube/callback`;
+  const redirectUri = rows[0]?.oauth_redirect || "";
+  if (!redirectUri) {
+    return new Response("Missing redirect.", { status: 400, headers: { "content-type": "text/plain; charset=utf-8" } });
+  }
   const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
@@ -75,5 +86,6 @@ export async function GET(request: Request) {
     "update youtube_oauth set refresh_token_present = true, connected_at = now(), channel_title = $1, oauth_state = '', updated_at = now() where id = 1",
     [channelTitle],
   );
-  return Response.redirect(new URL("/", originFrom(request)), 302);
+  const home = rows[0]?.oauth_redirect ? new URL(rows[0].oauth_redirect).origin : originFrom(request) || "https://localhost";
+  return Response.redirect(new URL("/", home), 302);
 }

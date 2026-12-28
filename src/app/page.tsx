@@ -38,11 +38,11 @@ export default async function Home() {
           <code>YOUTUBE_CLIENT_ID</code> and <code>YOUTUBE_CLIENT_SECRET</code>. Then connect. Never
           paste keys into chat.
         </p>
-        <p>
-          <a className="button" href="/api/youtube/connect">
+        <form action="/api/youtube/connect" method="post">
+          <button type="submit" className="button">
             Connect YouTube
-          </a>
-        </p>
+          </button>
+        </form>
       </div>
 
       <div className="card">
