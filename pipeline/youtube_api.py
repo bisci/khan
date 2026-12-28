@@ -81,19 +81,12 @@ def upload_short(
         },
         "status": {
             "selfDeclaredMadeForKids": False,
-            "containsSyntheticMedia": True,
             "embeddable": True,
             "license": "youtube",
             "publicStatsViewable": True,
         },
     }
-    if publish_at is None:
-        body["status"]["privacyStatus"] = "public"
-    else:
-        if publish_at.tzinfo is None:
-            publish_at = publish_at.replace(tzinfo=timezone.utc)
-        body["status"]["privacyStatus"] = "private"
-        body["status"]["publishAt"] = publish_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    body["status"]["privacyStatus"] = "public"
 
     media = MediaFileUpload(str(video_path), mimetype="video/mp4", resumable=True, chunksize=1024 * 1024)
     request = yt.videos().insert(part="snippet,status", body=body, media_body=media)

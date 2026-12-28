@@ -144,6 +144,7 @@ export async function optimizeConnectedChannel(): Promise<{ title: string; playl
         description: CHANNEL_ABOUT,
         keywords: CHANNEL_KEYWORDS,
         defaultLanguage: "en",
+        country: "US",
       },
     },
   });
@@ -165,6 +166,39 @@ export async function optimizeConnectedChannel(): Promise<{ title: string; playl
     });
     created += 1;
   }
+  try {
+    const banner = await readMedia("banner.jpg");
+    const bannerRes = await fetch("https://www.googleapis.com/upload/youtube/v3/channelBanners/insert", {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${token}`,
+        "content-type": "image/jpeg",
+        "content-length": String(banner.length),
+      },
+      body: new Uint8Array(banner),
+    });
+    if (bannerRes.ok) {
+      const uploaded = (await bannerRes.json()) as { url?: string };
+      if (uploaded.url) {
+        await ytPut("channels?part=brandingSettings", token, {
+          id: channel.id,
+          brandingSettings: {
+            channel: {
+              title: channel.snippet?.title || "Ai Automation",
+              description: CHANNEL_ABOUT,
+              keywords: CHANNEL_KEYWORDS,
+              defaultLanguage: "en",
+              country: "US",
+            },
+            image: { bannerExternalUrl: uploaded.url },
+          },
+        });
+      }
+    }
+  } catch {
+    /* banner is optional */
+  }
+
   const title = channel.snippet?.title ?? "";
   if (title) {
     await sql(
@@ -364,6 +398,33 @@ export async function publishFirstShorts(topicId?: string): Promise<{ videos: { 
       [short.topicId, videoId, short.title],
     );
     videos.push({ title: short.title, videoId });
+    if (short.topicId === "ballpoint-pen") {
+      try {
+        const again = (await ytGet("channels?part=id,brandingSettings&mine=true", token)) as {
+          items?: { id: string; brandingSettings?: { channel?: Record<string, string>; image?: unknown } }[];
+        };
+        const ch = again.items?.[0];
+        if (ch?.id) {
+          await ytPut("channels?part=brandingSettings", token, {
+            id: ch.id,
+            brandingSettings: {
+              image: ch.brandingSettings?.image,
+              channel: {
+                ...(ch.brandingSettings?.channel ?? {}),
+                title: ch.brandingSettings?.channel?.title || "Ai Automation",
+                description: CHANNEL_ABOUT,
+                keywords: CHANNEL_KEYWORDS,
+                defaultLanguage: "en",
+                country: "US",
+                unsubscribedTrailer: videoId,
+              },
+            },
+          });
+        }
+      } catch {
+        /* trailer is optional */
+      }
+    }
   }
   await recordOk();
   return { videos };

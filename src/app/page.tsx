@@ -82,7 +82,7 @@ export default async function Home({
             Connect YouTube
           </button>
         </form>
-        <AutoFirstRun run={Boolean(ytOn && posted.length === 0 && uploaded !== "fail")} />
+        <AutoFirstRun run={Boolean(ytOn && posted.length === 0)} />
         {ytOn ? (
           <form action="/api/youtube/publish-first" method="post" style={{ marginTop: 12 }}>
             <button type="submit" className="button">
@@ -102,7 +102,7 @@ export default async function Home({
           <p className="wait">Optimize failed. Connect YouTube again, then retry.</p>
         ) : null}
         {uploaded === "1" ? (
-          <p className="ok">First Shorts are on YouTube (pen public now, zipper in 12 hours).</p>
+          <p className="ok">Channel ready: About, US English, playlists, banner, pehli Shorts public.</p>
         ) : null}
         {"last_error" in (yt[0] ?? {}) && (yt[0] as { last_error?: string }).last_error ? (
           <p className="wait">Last error: {(yt[0] as { last_error?: string }).last_error}</p>
