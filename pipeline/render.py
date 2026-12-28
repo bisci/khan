@@ -239,7 +239,8 @@ def quality_gate(meta: dict) -> None:
 def _description(topic: dict) -> str:
     return (
         f"{topic['script']}\n\n"
-        "Ai Automation (@AiAutomation-r2v) — calm English explainers of how everyday things work. "
-        "For kids and grandparents. Made with AI-assisted images and narration.\n\n"
+        "Ai Automation (@AiAutomation-r2v) — original, calm English explainers of how everyday "
+        "things work. General audience. Altered or synthetic media: AI-assisted pictures and "
+        "narration. No copied clips and no copyrighted music.\n\n"
         "#Shorts #HowItWorks #Science #Explained #AiAutomation"
     )

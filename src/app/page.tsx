@@ -11,9 +11,12 @@ type SocialRow = {
 export default async function Home({
   searchParams,
 }: {
-  searchParams: Promise<{ need?: string }>;
+  searchParams: Promise<{ need?: string; optimized?: string; channel?: string }>;
 }) {
-  const need = (await searchParams).need;
+  const q = await searchParams;
+  const need = q.need;
+  const optimized = q.optimized;
+  const optimizedChannel = q.channel;
   const ytKeys = Boolean(process.env.YOUTUBE_CLIENT_ID?.trim() && process.env.YOUTUBE_CLIENT_SECRET?.trim());
   const fbKeys = Boolean(process.env.FACEBOOK_APP_ID?.trim() && process.env.FACEBOOK_APP_SECRET?.trim());
   const ttKeys = Boolean(process.env.TIKTOK_CLIENT_KEY?.trim() && process.env.TIKTOK_CLIENT_SECRET?.trim());
@@ -69,6 +72,37 @@ export default async function Home({
             Connect YouTube
           </button>
         </form>
+        {ytOn ? (
+          <form action="/api/youtube/optimize" method="post" style={{ marginTop: 12 }}>
+            <button type="submit" className="button">
+              Optimize channel
+            </button>
+          </form>
+        ) : null}
+        {optimized === "1" ? (
+          <p className="ok">
+            Channel About, English language, and playlists updated
+            {optimizedChannel ? ` on ${optimizedChannel}` : ""}. No fake views — YouTube
+            earning starts only after Partner Program (about 1,000 subscribers and 10 million
+            valid Shorts views in 90 days, and a clean channel).
+          </p>
+        ) : null}
+        {optimized === "fail" ? (
+          <p className="wait">Optimize failed. Connect YouTube again, then retry.</p>
+        ) : null}
+      </div>
+
+      <div className="card">
+        <p className="status">Strikes aur earning</p>
+        <ul>
+          <li>Original scripts only. No copied videos, clips, or copyrighted music.</li>
+          <li>Every Short discloses AI-assisted pictures and voice. Not marked Made for Kids.</li>
+          <li>Two Shorts a day, 12 hours apart — no spam floods.</li>
+          <li>
+            YouTube does not pay until the channel qualifies for the YouTube Partner Program.
+            Watch time and views must be real. We do not buy views or engagement.
+          </li>
+        </ul>
       </div>
 
       <div className="card">

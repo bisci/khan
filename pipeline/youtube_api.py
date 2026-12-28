@@ -76,10 +76,15 @@ def upload_short(
             "description": meta["description"][:4900],
             "tags": meta.get("tags") or [],
             "categoryId": "27",
+            "defaultLanguage": "en",
+            "defaultAudioLanguage": "en",
         },
         "status": {
             "selfDeclaredMadeForKids": False,
             "containsSyntheticMedia": True,
+            "embeddable": True,
+            "license": "youtube",
+            "publicStatsViewable": True,
         },
     }
     if publish_at is None:
@@ -134,6 +139,38 @@ def add_to_playlist(yt, playlist_id: str, video_id: str) -> None:
     ).execute()
 
 
+CHANNEL_ABOUT = (
+    "Calm English Shorts that show how everyday things work — pens, zippers, planes, bikes, and more.\n\n"
+    "General audience. Original scripts. AI-assisted pictures and a human-sounding American English voice. "
+    "No jokes, no copied clips, no copyrighted music.\n\n"
+    "Two Shorts a day. Subscribe for the next explainer.\n\n"
+    "@AiAutomation-r2v"
+)
+CHANNEL_KEYWORDS = "how it works explained science education shorts english everyday machines"
+
+
+def optimize_channel(yt) -> None:
+    found = yt.channels().list(part="id,brandingSettings", mine=True).execute()
+    items = found.get("items") or []
+    if not items:
+        return
+    channel = items[0]
+    branding = channel.get("brandingSettings") or {}
+    settings = dict(branding.get("channel") or {})
+    settings["description"] = CHANNEL_ABOUT
+    settings["keywords"] = CHANNEL_KEYWORDS
+    settings["defaultLanguage"] = "en"
+    branding["channel"] = settings
+    yt.channels().update(
+        part="brandingSettings",
+        body={"id": channel["id"], "brandingSettings": branding},
+    ).execute()
+
+
 def bootstrap_channel(yt, playlists: list[str]) -> dict[str, str]:
+    try:
+        optimize_channel(yt)
+    except Exception:  # noqa: BLE001 — playlists still matter if About is locked
+        pass
     ids = {name: ensure_playlist(yt, name) for name in playlists}
     return ids
