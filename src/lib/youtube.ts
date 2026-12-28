@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { sql } from "./db";
 
 const PLAYLISTS = [
@@ -52,13 +53,38 @@ export async function youtubeAccessToken(): Promise<string> {
   return payload.access_token;
 }
 
+function googleReason(status: number, payload: unknown): string {
+  const err = payload as { error?: { message?: string; errors?: { reason?: string }[] } };
+  const reason = err.error?.errors?.[0]?.reason ?? "";
+  const message = (err.error?.message ?? "").replace(/https?:\/\/\S+/gi, "").slice(0, 140);
+  return `yt ${status} ${reason} ${message}`.trim();
+}
+
+async function recordError(message: string): Promise<void> {
+  const safe = message.replace(/ya29\.[A-Za-z0-9._-]+/g, "").replace(/1\/\/[A-Za-z0-9._-]+/g, "").slice(0, 240);
+  try {
+    await sql("alter table youtube_oauth add column if not exists last_error text not null default ''");
+    await sql("update youtube_oauth set last_error = $1, updated_at = now() where id = 1", [safe]);
+  } catch {
+    /* ignore */
+  }
+}
+
+async function recordOk(): Promise<void> {
+  try {
+    await sql("update youtube_oauth set last_error = '', updated_at = now() where id = 1");
+  } catch {
+    /* ignore */
+  }
+}
+
 async function ytGet(path: string, token: string) {
   const res = await fetch(`https://www.googleapis.com/youtube/v3/${path}`, {
     headers: { authorization: `Bearer ${token}` },
   });
   const body = await res.json();
   if (!res.ok) {
-    throw new Error("YouTube API read failed.");
+    throw new Error(googleReason(res.status, body));
   }
   return body as Record<string, unknown>;
 }
@@ -72,10 +98,11 @@ async function ytPost(path: string, token: string, json: unknown) {
     },
     body: JSON.stringify(json),
   });
+  const body = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error("YouTube API write failed.");
+    throw new Error(googleReason(res.status, body));
   }
-  return (await res.json()) as Record<string, unknown>;
+  return body as Record<string, unknown>;
 }
 
 async function ytPut(path: string, token: string, json: unknown) {
@@ -87,10 +114,11 @@ async function ytPut(path: string, token: string, json: unknown) {
     },
     body: JSON.stringify(json),
   });
+  const body = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error("YouTube API update failed.");
+    throw new Error(googleReason(res.status, body));
   }
-  return (await res.json()) as Record<string, unknown>;
+  return body as Record<string, unknown>;
 }
 
 export async function optimizeConnectedChannel(): Promise<{ title: string; playlists: number }> {
@@ -189,10 +217,13 @@ const FIRST_SHORTS: FirstShort[] = [
 ];
 
 async function readMedia(name: string): Promise<Buffer> {
+  const here = path.dirname(fileURLToPath(import.meta.url));
   const dirs = [
-    path.join(process.cwd(), "public", "first-shorts"),
+    path.join(here, "shorts"),
+    path.join(here, "publish-first", "media"),
+    path.join(process.cwd(), "src", "lib", "shorts"),
     path.join(process.cwd(), "src", "app", "api", "youtube", "publish-first", "media"),
-    path.join(process.cwd(), "media"),
+    path.join(process.cwd(), "public", "first-shorts"),
   ];
   for (const dir of dirs) {
     try {
@@ -225,7 +256,8 @@ async function uploadResumableVideo(
   );
   const location = init.headers.get("location");
   if (!init.ok || !location) {
-    throw new Error("YouTube would not start the video upload.");
+    const body = await init.json().catch(() => ({}));
+    throw new Error(googleReason(init.status, body) || "YouTube would not start the video upload.");
   }
   const put = await fetch(location, {
     method: "PUT",
@@ -237,7 +269,8 @@ async function uploadResumableVideo(
     body: new Uint8Array(bytes),
   });
   if (!put.ok) {
-    throw new Error("YouTube video upload failed.");
+    const body = await put.json().catch(() => ({}));
+    throw new Error(googleReason(put.status, body) || "YouTube video upload failed.");
   }
   const body = (await put.json()) as { id?: string };
   if (!body.id) {
@@ -278,18 +311,19 @@ async function addToNamedPlaylist(token: string, playlistTitle: string, videoId:
   });
 }
 
-export async function publishFirstShorts(): Promise<{ videos: { title: string; videoId: string }[] }> {
+export async function publishFirstShorts(topicId?: string): Promise<{ videos: { title: string; videoId: string }[] }> {
   try {
     await optimizeConnectedChannel();
-  } catch {
-    /* About can fail on extra branding fields; still upload */
+  } catch (error) {
+    await recordError(error instanceof Error ? error.message : "optimize failed");
   }
   await sql(
     "create table if not exists youtube_uploads (topic_id text primary key, video_id text not null default '', title text not null default '', uploaded_at timestamptz not null default now())",
   );
   const token = await youtubeAccessToken();
   const videos: { title: string; videoId: string }[] = [];
-  for (const short of FIRST_SHORTS) {
+  const wanted = topicId ? FIRST_SHORTS.filter((item) => item.topicId === topicId) : FIRST_SHORTS.slice(0, 1);
+  for (const short of wanted) {
     const already = await sql<{ video_id: string }>(
       "select video_id from youtube_uploads where topic_id = $1",
       [short.topicId],
@@ -300,18 +334,9 @@ export async function publishFirstShorts(): Promise<{ videos: { title: string; v
     }
     const file = await readMedia(short.file);
     const status: Record<string, unknown> = {
+      privacyStatus: "public",
       selfDeclaredMadeForKids: false,
-      embeddable: true,
-      license: "youtube",
-      publicStatsViewable: true,
     };
-    if (short.delayHours > 0) {
-      const when = new Date(Date.now() + short.delayHours * 60 * 60 * 1000);
-      status.privacyStatus = "private";
-      status.publishAt = when.toISOString().replace(/\.\d{3}Z$/, "Z");
-    } else {
-      status.privacyStatus = "public";
-    }
     const videoId = await uploadResumableVideo(
       token,
       file,
@@ -320,8 +345,6 @@ export async function publishFirstShorts(): Promise<{ videos: { title: string; v
         description: `${short.script}\n\n${VIDEO_DISCLOSURE}`.slice(0, 4900),
         tags: short.tags,
         categoryId: "27",
-        defaultLanguage: "en",
-        defaultAudioLanguage: "en",
       },
       status,
     );
@@ -342,5 +365,8 @@ export async function publishFirstShorts(): Promise<{ videos: { title: string; v
     );
     videos.push({ title: short.title, videoId });
   }
+  await recordOk();
   return { videos };
 }
+
+export { recordError };

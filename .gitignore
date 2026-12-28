@@ -14,4 +14,6 @@ tsconfig.tsbuildinfo
 !public/first-shorts/*.jpg
 !src/app/api/youtube/publish-first/media/*.mp4
 !src/app/api/youtube/publish-first/media/*.jpg
+!src/lib/shorts/*.mp4
+!src/lib/shorts/*.jpg
 !.gitkeep

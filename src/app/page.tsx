@@ -24,8 +24,12 @@ export default async function Home({
   const fbKeys = Boolean(process.env.FACEBOOK_APP_ID?.trim() && process.env.FACEBOOK_APP_SECRET?.trim());
   const ttKeys = Boolean(process.env.TIKTOK_CLIENT_KEY?.trim() && process.env.TIKTOK_CLIENT_SECRET?.trim());
   const pinKeys = Boolean(process.env.PINTEREST_APP_ID?.trim() && process.env.PINTEREST_APP_SECRET?.trim());
-  const yt = await sql<{ refresh_token_present: boolean; channel_title: string }>(
-    "select refresh_token_present, channel_title from youtube_oauth where id = 1",
+  const yt = await sql<{ refresh_token_present: boolean; channel_title: string; last_error?: string }>(
+    "select refresh_token_present, channel_title, last_error from youtube_oauth where id = 1",
+  ).catch(async () =>
+    sql<{ refresh_token_present: boolean; channel_title: string }>(
+      "select refresh_token_present, channel_title from youtube_oauth where id = 1",
+    ),
   );
   const posted = await sql<{ topic_id: string; video_id: string; title: string }>(
     "select topic_id, video_id, title from youtube_uploads order by uploaded_at asc",
@@ -100,13 +104,16 @@ export default async function Home({
         {uploaded === "1" ? (
           <p className="ok">First Shorts are on YouTube (pen public now, zipper in 12 hours).</p>
         ) : null}
+        {"last_error" in (yt[0] ?? {}) && (yt[0] as { last_error?: string }).last_error ? (
+          <p className="wait">Last error: {(yt[0] as { last_error?: string }).last_error}</p>
+        ) : null}
         {uploaded === "fail" ? (
           <p className="wait">
             {why === "file"
-              ? "Server ko video file nahi mili. Page par Upload first Shorts dubara dabao after this update."
+              ? "Server ko video file nahi mili. Upload first Shorts dubara dabao."
               : why === "token"
                 ? "YouTube token expired. Connect YouTube ek baar phir, phir Upload first Shorts."
-                : "YouTube ne upload reject kiya (testing app, quota, ya video API). Upload first Shorts dubara dabao."}
+                : "YouTube ne upload reject kiya. Neeche last error padho, phir Upload first Shorts dabao."}
           </p>
         ) : null}
         {posted.length > 0 ? (
