@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Simply How factory CLI.
+"""Ai Automation factory CLI.
 
   python -m pipeline.run render --topic ballpoint-pen --slot morning
   python -m pipeline.run today

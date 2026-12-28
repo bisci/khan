@@ -1,6 +1,6 @@
-# Simply How
+# Ai Automation
 
-English how-it-works YouTube Shorts. Two videos every day, twelve hours apart. Calm explainers for kids and grandparents — pens, zippers, planes, bikes, not a car channel.
+English how-it-works YouTube Shorts for [@AiAutomation-r2v](https://www.youtube.com/@AiAutomation-r2v). Two videos every day, twelve hours apart. Calm explainers for kids and grandparents — pens, zippers, planes, bikes, not a car channel.
 
 ## Factory
 

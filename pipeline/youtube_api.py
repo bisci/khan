@@ -30,7 +30,7 @@ def _creds() -> Credentials:
     refresh = os.environ.get("YOUTUBE_REFRESH_TOKEN", "").strip()
     if not client_id or not client_secret or not refresh:
         raise YouTubeNotConfigured(
-            "YouTube OAuth is not configured. Connect the channel in the Simply How dashboard "
+            "YouTube OAuth is not configured. Connect @AiAutomation-r2v in the studio dashboard "
             "and set YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, and YOUTUBE_REFRESH_TOKEN."
         )
     creds = Credentials(
@@ -114,7 +114,7 @@ def ensure_playlist(yt, title: str) -> str:
         body={
             "snippet": {
                 "title": title,
-                "description": f"{title} explainers from Simply How.",
+                "description": f"{title} explainers from Ai Automation.",
             },
             "status": {"privacyStatus": "public"},
         },

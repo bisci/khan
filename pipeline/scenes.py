@@ -71,7 +71,7 @@ def _wrap(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont, ma
     return lines or [text]
 
 
-def brand_frame(base: Image.Image, title: str, caption: str, brand: str = "SIMPLY HOW") -> Image.Image:
+def brand_frame(base: Image.Image, title: str, caption: str, brand: str = "AI AUTOMATION") -> Image.Image:
     im = _fit_cover(base.convert("RGB"), (WIDTH, HEIGHT))
     im = _vignette(im)
     draw = ImageDraw.Draw(im, "RGBA")
@@ -103,7 +103,7 @@ def brand_frame(base: Image.Image, title: str, caption: str, brand: str = "SIMPL
     return im.convert("RGB")
 
 
-def drawn_cutaway(title: str, caption: str, parts: list[str], brand: str = "SIMPLY HOW") -> Image.Image:
+def drawn_cutaway(title: str, caption: str, parts: list[str], brand: str = "AI AUTOMATION") -> Image.Image:
     im = Image.new("RGB", (WIDTH, HEIGHT), (14, 18, 28))
     draw = ImageDraw.Draw(im)
     # atmosphere

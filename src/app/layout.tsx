@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Simply How",
-  description: "Private studio for the Simply How YouTube channel.",
+  title: "Ai Automation",
+  description: "Private studio for the Ai Automation YouTube channel.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

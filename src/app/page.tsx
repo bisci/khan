@@ -13,11 +13,11 @@ export default async function Home() {
 
   return (
     <main>
-      <div className="brand">Simply How</div>
+      <div className="brand">Ai Automation</div>
       <h1>Channel studio</h1>
       <p>
-        English how-it-works Shorts, two per day, twelve hours apart. No host on camera. This page is
-        only for connecting your new YouTube channel.
+        English how-it-works Shorts for <code>@AiAutomation-r2v</code>, two per day, twelve hours
+        apart. No host on camera. When you connect, use the Google account that owns this channel.
       </p>
 
       <div className="card">
