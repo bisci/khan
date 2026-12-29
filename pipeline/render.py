@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image
 
 from pipeline.paths import FPS, HEIGHT, OUTPUT, WIDTH
-from pipeline.scenes import brand_frame, drawn_cutaway, stills_for_topic
+from pipeline.motion import write_scene_pngs
 from pipeline.voice import speak
 
 
@@ -44,63 +44,28 @@ def _part_labels(topic: dict) -> list[str]:
     return [topic["title"], "Parts inside", "How they move", "One job"]
 
 
-def build_frames(topic: dict, work: Path) -> list[Path]:
-    frames_dir = work / "frames"
-    frames_dir.mkdir(parents=True, exist_ok=True)
-    stills = stills_for_topic(topic["id"])
+def build_motion_clips(topic: dict, work: Path, seconds: float) -> list[Path]:
     captions: list[str] = topic.get("captions") or [topic["title"]]
-    n = max(len(captions), 3)
-    paths: list[Path] = []
+    n = max(len(captions), 4)
+    each = max(seconds / n, 2.2)
     parts = _part_labels(topic)
+    clips: list[Path] = []
     for i in range(n):
         caption = captions[i] if i < len(captions) else captions[-1]
-        if i < len(stills):
-            base = Image.open(stills[i])
-        else:
-            base = drawn_cutaway(topic["title"], caption, parts)
-        framed = brand_frame(base, topic["title"], caption)
-        dest = frames_dir / f"{i:02d}.png"
-        framed.save(dest, "PNG")
-        paths.append(dest)
-    return paths
-
-
-def compose(topic: dict, *, slot: str) -> dict:
-    """Render a 9:16 Short. Returns metadata including output mp4 path."""
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    work = OUTPUT / f"{topic['id']}-{slot}"
-    if work.exists():
-        shutil.rmtree(work)
-    work.mkdir(parents=True)
-
-    audio = work / "voice.mp3"
-    speak(topic["script"], audio, voice=topic.get("voice") or "en-US-AndrewNeural")
-    seconds = _duration(audio)
-    if seconds < 12 or seconds > 55:
-        raise RuntimeError(f"voice duration {seconds:.1f}s is outside Short range")
-
-    frames = build_frames(topic, work)
-    each = max(seconds / len(frames), 2.4)
-    clips: list[Path] = []
-    for i, frame in enumerate(frames):
+        scene_dir = work / "frames" / f"s{i:02d}"
+        n_frames = max(int(each * 8), 16)
+        write_scene_pngs(topic, caption, parts, i, n_frames, scene_dir)
         clip = work / f"clip{i:02d}.mp4"
-        # Slow Ken Burns, constant 30fps, no judder.
         _run(
             [
                 "ffmpeg",
                 "-y",
-                "-loop",
-                "1",
                 "-framerate",
-                str(FPS),
+                "8",
                 "-i",
-                str(frame),
+                str(scene_dir / f"{i:02d}_%03d.png"),
                 "-vf",
-                (
-                    f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
-                    f"crop={WIDTH}:{HEIGHT},"
-                    "format=yuv420p"
-                ),
+                f"scale={WIDTH}:{HEIGHT},minterpolate=fps={FPS}:mi_mode=blend,format=yuv420p",
                 "-t",
                 f"{each:.3f}",
                 "-r",
@@ -120,6 +85,24 @@ def compose(topic: dict, *, slot: str) -> dict:
             ]
         )
         clips.append(clip)
+    return clips
+
+
+def compose(topic: dict, *, slot: str) -> dict:
+    """Render a 9:16 Short. Returns metadata including output mp4 path."""
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    work = OUTPUT / f"{topic['id']}-{slot}"
+    if work.exists():
+        shutil.rmtree(work)
+    work.mkdir(parents=True)
+
+    audio = work / "voice.mp3"
+    speak(topic["script"], audio, voice=topic.get("voice") or "en-US-AndrewNeural")
+    seconds = _duration(audio)
+    if seconds < 12 or seconds > 55:
+        raise RuntimeError(f"voice duration {seconds:.1f}s is outside Short range")
+
+    clips = build_motion_clips(topic, work, seconds)
 
     concat_list = work / "concat.txt"
     concat_list.write_text("".join(f"file '{p.resolve()}'\n" for p in clips))
@@ -188,7 +171,8 @@ def compose(topic: dict, *, slot: str) -> dict:
     )
 
     thumb = OUTPUT / f"{topic['id']}-{slot}-thumb.jpg"
-    Image.open(frames[0]).convert("RGB").save(thumb, "JPEG", quality=92)
+    first_png = next((work / "frames").glob("s00/*.png"))
+    Image.open(first_png).convert("RGB").save(thumb, "JPEG", quality=92)
 
     meta = {
         "id": topic["id"],

@@ -48,6 +48,20 @@
       "title": "How Velcro Works",
       "at": "2026-12-28T23:42:40.498245+00:00",
       "file": "velcro-extra5.mp4"
+    },
+    {
+      "id": "ballpoint-pen",
+      "category": "pocket",
+      "title": "How a Ballpoint Pen Works",
+      "at": "2026-12-28T23:52:53.319920+00:00",
+      "file": "ballpoint-pen-motion.mp4"
+    },
+    {
+      "id": "zipper",
+      "category": "pocket",
+      "title": "How a Zipper Works",
+      "at": "2026-12-28T23:59:15.698985+00:00",
+      "file": "zipper-motion.mp4"
     }
   ]
 }
