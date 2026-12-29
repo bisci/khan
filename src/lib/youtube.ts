@@ -12,9 +12,9 @@ const PLAYLISTS = [
   "Move Along",
 ];
 
-export const CHANNEL_ABOUT = `Calm English Shorts that show how everyday things work — pens, zippers, planes, bikes, and more.
+export const CHANNEL_ABOUT = `Ai Automation — calm English Shorts that show how everyday things work.
 
-General audience. Original scripts. AI-assisted pictures and a human-sounding American English voice. No jokes, no copied clips, no copyrighted music.
+Pens, zippers, planes, bikes, locks, popcorn, and more. Original scripts. Moving cutaway explainers. General audience (not made for kids). Altered or synthetic media: AI-assisted pictures and a human-sounding American English voice. No copied clips and no copyrighted music.
 
 Two Shorts a day. Subscribe for the next explainer.
 
@@ -197,6 +197,24 @@ export async function optimizeConnectedChannel(): Promise<{ title: string; playl
     }
   } catch {
     /* banner is optional */
+  }
+
+  try {
+    const icon = await readMedia("channel-icon.jpg");
+    await fetch(
+      `https://www.googleapis.com/upload/youtube/v3/watermarks/set?channelId=${encodeURIComponent(channel.id)}&uploadType=media`,
+      {
+        method: "POST",
+        headers: {
+          authorization: `Bearer ${token}`,
+          "content-type": "image/jpeg",
+          "content-length": String(icon.length),
+        },
+        body: new Uint8Array(icon),
+      },
+    );
+  } catch {
+    /* channel avatar API is limited; watermark is best-effort */
   }
 
   const title = channel.snippet?.title ?? "";

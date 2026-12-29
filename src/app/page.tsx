@@ -82,12 +82,11 @@ export default async function Home({
             Connect YouTube
           </button>
         </form>
-        <AutoFirstRun run={Boolean(ytOn && posted.length === 0)} />
+        <AutoFirstRun run={Boolean(ytOn && posted.length < 2)} />
         {ytOn ? (
           <form action="/api/youtube/publish-first" method="post" style={{ marginTop: 12 }}>
-            <input type="hidden" name="topic" value="ballpoint-pen" />
             <button type="submit" className="button">
-              Upload one Short (pen)
+              Upload next Short
             </button>
           </form>
         ) : null}
@@ -103,7 +102,7 @@ export default async function Home({
           <p className="wait">Optimize failed. Connect YouTube again, then retry.</p>
         ) : null}
         {uploaded === "1" ? (
-          <p className="ok">Pehli Short (pen) YouTube par hai. Baqi Shorts baad mein.</p>
+          <p className="ok">Channel branding update + agli Short upload. Baqi later.</p>
         ) : null}
         {"last_error" in (yt[0] ?? {}) && (yt[0] as { last_error?: string }).last_error ? (
           <p className="wait">Last error: {(yt[0] as { last_error?: string }).last_error}</p>
