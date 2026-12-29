@@ -1,0 +1,74 @@
+{
+  "history": [
+    {
+      "id": "ballpoint-pen",
+      "category": "pocket",
+      "title": "How a Ballpoint Pen Works",
+      "at": "2026-12-28T21:02:01.347787+00:00",
+      "file": "output/ballpoint-pen-morning.mp4"
+    },
+    {
+      "id": "zipper",
+      "category": "pocket",
+      "title": "How a Zipper Works",
+      "at": "2026-12-28T21:04:11.916767+00:00",
+      "file": "output/zipper-evening.mp4"
+    },
+    {
+      "id": "airplane",
+      "category": "sky",
+      "title": "How an Airplane Flies",
+      "at": "2026-12-28T23:38:39.278528+00:00",
+      "file": "airplane-extra1.mp4"
+    },
+    {
+      "id": "bicycle-gears",
+      "category": "move",
+      "title": "How Bicycle Gears Work",
+      "at": "2026-12-28T23:39:45.309329+00:00",
+      "file": "bicycle-gears-extra2.mp4"
+    },
+    {
+      "id": "popcorn",
+      "category": "home",
+      "title": "How Popcorn Pops",
+      "at": "2026-12-28T23:40:44.377733+00:00",
+      "file": "popcorn-extra3.mp4"
+    },
+    {
+      "id": "lock",
+      "category": "pocket",
+      "title": "How a Padlock Works",
+      "at": "2026-12-28T23:41:44.275986+00:00",
+      "file": "lock-extra4.mp4"
+    },
+    {
+      "id": "velcro",
+      "category": "pocket",
+      "title": "How Velcro Works",
+      "at": "2026-12-28T23:42:40.498245+00:00",
+      "file": "velcro-extra5.mp4"
+    },
+    {
+      "id": "ballpoint-pen",
+      "category": "pocket",
+      "title": "How a Ballpoint Pen Works",
+      "at": "2026-12-28T23:52:53.319920+00:00",
+      "file": "ballpoint-pen-motion.mp4"
+    },
+    {
+      "id": "zipper",
+      "category": "pocket",
+      "title": "How a Zipper Works",
+      "at": "2026-12-28T23:59:15.698985+00:00",
+      "file": "zipper-motion.mp4"
+    },
+    {
+      "id": "airplane",
+      "category": "sky",
+      "title": "How an Airplane Flies",
+      "at": "2026-12-29T00:05:19.190413+00:00",
+      "file": "airplane-motion.mp4"
+    }
+  ]
+}
